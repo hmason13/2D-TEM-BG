@@ -1,0 +1,34 @@
+%% Description
+% This script solves the 2D TEM system as outlined in the associated paper. The most
+% from MR03 is (1) the use of radial coordinates and (2) buoyancy fluxes on the lateral
+% boundaries. All variables are in dimensional form with units specified.
+
+% Many sub-components have been organized into smaller functions:
+% calcSurfaceStress.m
+% calcLatBoundaryBFlux.m
+
+
+%% Parameters
+% domain
+maxRadius = 2e6; % meters
+minRadius = rMax/2; % meters
+minDepth = 0; % meters
+maxDepth = -2000; % meters
+
+% integration
+numIsopycnals = 35; % number of isopycnals to integrate
+
+% system
+
+
+%% Calculate the relevant boundary data
+zBoundary = linspace(maxDepth,minDepth,numIsopycnals);
+boundaryBFlux = calcLatBoundaryBFlux(zBoundary);
+boundaryBuoy = calcLatBoundaryBuoy(zBoundary);
+
+%% Integrate system
+
+
+%% Plot results
+
+
