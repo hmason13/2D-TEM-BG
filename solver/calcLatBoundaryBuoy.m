@@ -8,10 +8,8 @@ rhoSurf = 1024; % ocean surface density at lateral boundary
 rhoBottom = 1029; % ocean surface density at lateral boundary
 
 z = [zSurf,zBottom]';
-rho = [rhoSurf,rhoBottom]'-rhoSurf;
-bProfile = fit(z,rho,'exp1');
-bProfile = bProfile(1) + rhoSurf;
-
-plot(bProfile)
+rho = [rhoSurf,rhoBottom]';
+bProfile = fit(z,rho,'linear');
+bProfile = bProfile(zGrid)';
 
 end

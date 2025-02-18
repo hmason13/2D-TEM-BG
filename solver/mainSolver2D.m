@@ -17,13 +17,13 @@ minDepth = 0; % meters
 maxDepth = -2000; % meters
 
 % integration
-numIsopycnals = 35; % number of isopycnals to integrate
+numIsopycnals = 100; % number of isopycnals to integrate
 
 % system
 
 
 %% Calculate the relevant boundary data
-zBoundary = linspace(maxDepth,minDepth,numIsopycnals);
+zBoundary = linspace(minDepth,maxDepth,numIsopycnals);
 boundaryBFlux = calcLatBoundaryBFlux(zBoundary);
 boundaryBuoy = calcLatBoundaryBuoy(zBoundary,minDepth,maxDepth);
 

@@ -11,6 +11,6 @@ BFluxDepthMin = -100;
 %% Calculate
 zConst = abs(BFluxDepthMax-BFluxDepthMin);
 B0 = sin(2*pi*zGrid/zConst) * maxBFlux;
-B0(zGrid<BFluxDepthMin & zGrid>BFluxDepthMax) = 0;
+B0(zGrid<BFluxDepthMin | zGrid>BFluxDepthMax) = 0;
 
 end
