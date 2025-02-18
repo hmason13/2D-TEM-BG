@@ -6,12 +6,13 @@
 % Many sub-components have been organized into smaller functions:
 % calcSurfaceStress.m
 % calcLatBoundaryBFlux.m
+% calcLatBoundaryBuoy.m
 
 
 %% Parameters
 % domain
 maxRadius = 2e6; % meters
-minRadius = rMax/2; % meters
+minRadius = maxRadius/2; % meters
 minDepth = 0; % meters
 maxDepth = -2000; % meters
 
@@ -24,7 +25,7 @@ numIsopycnals = 35; % number of isopycnals to integrate
 %% Calculate the relevant boundary data
 zBoundary = linspace(maxDepth,minDepth,numIsopycnals);
 boundaryBFlux = calcLatBoundaryBFlux(zBoundary);
-boundaryBuoy = calcLatBoundaryBuoy(zBoundary);
+boundaryBuoy = calcLatBoundaryBuoy(zBoundary,minDepth,maxDepth);
 
 %% Integrate system
 
