@@ -26,7 +26,7 @@ numIsopycnals = 100; % number of isopycnals to integrate
 zBoundary = linspace(minDepth,maxDepth,numIsopycnals);
 wallBFlux = calcLatBoundaryBFlux(zBoundary);
 [wallBuoy,wallN2] = calcLatBoundaryBuoy(zBoundary,minDepth,maxDepth);
-%boundaryPsiRes = calcLatBoundaryPsiRes();
+boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
 
 %% Integrate system
 
