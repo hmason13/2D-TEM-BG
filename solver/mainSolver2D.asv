@@ -19,14 +19,19 @@ maxDepth = -2000; % meters
 % integration
 numIsopycnals = 100; % number of isopycnals to integrate
 
-% system
+% eddy parameterization
+kSlopeExponent = 0;
+kappa = 500; % m2 /s
 
+% surface stress
+maxStress = 0.1 % N / 
 
 %% Calculate the relevant boundary data
 zBoundary = linspace(minDepth,maxDepth,numIsopycnals);
 wallBFlux = calcLatBoundaryBFlux(zBoundary);
 [wallBuoy,wallN2] = calcLatBoundaryBuoy(zBoundary,minDepth,maxDepth);
 boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
+% surfTau = calcSurfaceStress
 
 %% Integrate system
 

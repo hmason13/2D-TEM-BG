@@ -19,8 +19,6 @@ maxDepth = -2000; % meters
 % integration
 numIsopycnals = 100; % number of isopycnals to integrate
 
-% system
-
 
 %% Calculate the relevant boundary data
 zBoundary = linspace(minDepth,maxDepth,numIsopycnals);
@@ -29,6 +27,7 @@ wallBFlux = calcLatBoundaryBFlux(zBoundary);
 boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
 
 %% Integrate system
+% surfTau = calcSurfaceStress()
 
 
 %% Plot results

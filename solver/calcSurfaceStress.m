@@ -1,19 +1,13 @@
-function surfStress = calcSurfaceStress(rMax, rPosition, thetaPosition)
+function surfStress = calcSurfaceStress(rPosition,RMax,RMin)
 
 % surfaceStress
-%   This function returns the applied surface stress for a given position at the
+%   This function returns the applied surface stress at the
 %   domain surface.
 
-arguments
-  rMax;
-  rPosition;
-  thetaPosition = 0; % radians
-end
-
-%% parameters
+%% Parameters
 maxStress = 0.1; % N/m2
 
-%% calculate
-surfStress = sin(rPosition/rMax) * maxStress;
+%% Calculate
+surfStress = sin(rPosition/(RMax-RMin)) * maxStress;
 
 end
