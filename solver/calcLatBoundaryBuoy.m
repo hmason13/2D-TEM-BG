@@ -12,8 +12,8 @@ z = [zSurf,zBottom]';
 rho = [rhoSurf,rhoBottom]';
 rhoProfile = fit(z,rho,'linear');
 
-dRhodZProfile = differentiate(rhoProfile,zGrid)';
-rhoProfile = rhoProfile(zGrid)';
+dRhodZProfile = differentiate(rhoProfile,zGrid);
+rhoProfile = rhoProfile(zGrid);
 
 bProfile = (rhoProfile-rhoSurf) * -9.81 / rhoSurf;
 N2Profile = dRhodZProfile * -9.81 / rhoSurf;
