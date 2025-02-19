@@ -18,6 +18,7 @@ maxDepth = -2000; % meters
 
 % integration
 numIsopycnals = 100; % number of isopycnals to integrate
+dx = 1; % (meters) integration step size
 
 
 %% Calculate the relevant boundary data
