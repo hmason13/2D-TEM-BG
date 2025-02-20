@@ -11,6 +11,5 @@ function psiRes = calcLatBoundaryPsiRes(zGrid,N2,bFlux)
 
 %% Calculate
 psiRes = bFlux ./ N2;
-plot(psiRes,zGrid)
 
 end

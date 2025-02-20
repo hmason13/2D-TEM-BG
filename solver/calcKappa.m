@@ -6,10 +6,10 @@ function kappa = calcKappa(rPos,zPos,localIsopSlope)
 %% Parameters
 % Standard parameterization
 slopeExponent = 0; % 0 constant kappa, 1 linear dependence on slope, etc.
-kList = [500, 0, 0, 0, 0]; % m2 / s, 1 value for each slopeExponent
+kList = [1000, 0, 0, 0, 0]; % m2 / s, 1 value for each slopeExponent
 
 % Custom parameterization
-kappaFloor = 1; % m2 / s
+kappaFloor = 0.1; % m2 / s
 
 %% Calculate
 % Standard parameterization
@@ -21,7 +21,7 @@ kappa = k * (localIsopSlope).^slopeExponent;
 
 % Apply floor
 if kappa < kappaFloor
-  kappa = kappaFloor;
+  kappa = kappaFloor
 end
 
 end

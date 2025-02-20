@@ -1,0 +1,16 @@
+function surfStress = calcSurfaceStress(rPosition,RMax,RMin)
+
+% surfaceStress
+%   This function returns the applied surface stress at the
+%   domain surface.
+
+%% Parameters
+maxStress = 0.02; % N / m2
+
+%% Calculate
+r = (rPosition-RMin)/RMax;
+% surfStress = r.^(1/5);
+surfStress = r;
+surfStress = surfStress * maxStress;
+
+end

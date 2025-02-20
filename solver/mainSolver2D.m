@@ -7,25 +7,33 @@
 
 %% Parameters
 % domain
-maxRadius = 2e6; % meters
+maxRadius = 6e5; % meters
 minRadius = maxRadius/2; % meters
 minDepth = 0; % meters
-maxDepth = -2000; % meters
+maxDepth = -200; % meters
 
 % integration
-numIsopycnals = 100; % number of isopycnals to integrate
+numIsopycnals = 40; % number of isopycnals to integrate
 dr = 1; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);
 
 % physical
-f0 = 1e-4;
+f0 = 1e-4; % 1 / s
+rho0 = 1025; % kg / m3
 
 
 %% Calculate the relevant boundary data
 zBoundary = linspace(minDepth,maxDepth,numIsopycnals)';
 wallBFlux = calcLatBoundaryBFlux(zBoundary);
-[wallBuoy,wallN2] = calcLatBoundaryBuoy(zBoundary,minDepth,maxDepth);
+[wallBuoy,wallN2] = calcLatBoundaryBuoy(zBoundary);
 boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
+
+
+%% Initialize solution variables
+isopycnalCoords = zeros(numIsopycnals,nSteps+1,2);
+isopycnalSlopes = zeros(numIsopycnals,nSteps+1);
+isopycnalCoords(:,1,2) = zBoundary; % defines initial z coord
+isopycnalCoords(:,1,1) = maxRadius; % defines initial r coord
 
 
 %% Integrate system
@@ -35,12 +43,6 @@ boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
 % ***- first order accurate?
 % The more robust (and expensive!) alternative is to use Newton's method etc 
 % at every integration step.
-
-% Initialize solution variables
-isopycnalCoords = zeros(numIsopycnals,nSteps+1,2);
-isopycnalSlopes = zeros(numIsopycnals,nSteps+1);
-isopycnalCoords(:,1,2) = zBoundary; % defines initial z coord
-isopycnalCoords(:,1,1) = maxRadius; % defines initial r coord
 
 % Main integration loop
 for rStep = 1:nSteps
@@ -53,7 +55,7 @@ for rStep = 1:nSteps
     isopycnalSlopes(:,rStep));
 
   % calculate new slope
-  slopes = ((tau./f0) + boundaryPsiRes) ./ kappa;
+  slopes = ((tau./f0./rho0) + boundaryPsiRes) ./ kappa;
   isopycnalSlopes(:,rStep+1) = slopes;
 
   % calculate new coords
@@ -64,5 +66,16 @@ end
 
 
 %% Plot results
+% plot isopycnals
+figure(1)
+for n = 4:20
+  rVals = isopycnalCoords(n,:,1);
+  zVals = isopycnalCoords(n,:,2);
+  plot(rVals,zVals);
+  hold on
+end
+hold off
 
-
+% plot surface stress
+figure(2)
+plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius));

@@ -1,21 +1,20 @@
-function [bProfile,N2Profile] = calcLatBoundaryBuoy(zGrid,zSurf,zBottom)
+function [bProfile,N2Profile] = calcLatBoundaryBuoy(zGrid)
 
 % calcLatBoundaryBuoy Summary of this function goes here
 %   Detailed explanation goes here
 
 %% Parameters
 rhoSurf = 1024; % ocean surface density at lateral boundary
-rhoBottom = 1029; % ocean surface density at lateral boundary
+rhoDelta = 5; % density change from surface to bottom
+zC = 200; % some scaling depth
 
 %% Calculate
-z = [zSurf,zBottom]';
-rho = [rhoSurf,rhoBottom]';
-rhoProfile = fit(z,rho,'linear');
-
-dRhodZProfile = differentiate(rhoProfile,zGrid);
-rhoProfile = rhoProfile(zGrid);
-
+rhoProfile = -exp((zGrid+2000)/zC) + 1;
+rhoProfile = rhoProfile * rhoDelta / exp(2000/zC);
+rhoProfile = rhoProfile + rhoSurf;
 bProfile = (rhoProfile-rhoSurf) * -9.81 / rhoSurf;
+
+dRhodZProfile = -exp((zGrid+2000)/zC) * rhoDelta / exp(2000/zC) / zC;
 N2Profile = dRhodZProfile * -9.81 / rhoSurf;
 
 end

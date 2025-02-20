@@ -5,9 +5,12 @@ function surfStress = calcSurfaceStress(rPosition,RMax,RMin)
 %   domain surface.
 
 %% Parameters
-maxStress = 0.1; % N/m2
+maxStress = 0.02; % N / m2
 
 %% Calculate
-surfStress = sin(rPosition/(RMax-RMin)) * maxStress;
+r = rPosition/RMax;
+% surfStress = r.^(1/2);
+surfStress = r.^2;
+surfStress = surfStress * maxStress;
 
 end
