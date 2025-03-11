@@ -68,7 +68,7 @@ end
 %% Plot results
 % plot isopycnals
 figure(1)
-for n = 4:20
+for n = 1:2:22
   rVals = isopycnalCoords(n,:,1);
   zVals = isopycnalCoords(n,:,2);
   plot(rVals,zVals);
@@ -79,3 +79,11 @@ hold off
 % plot surface stress
 figure(2)
 plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius));
+
+% plot boundary buoyancy flux
+figure(3)
+plot(wallBFlux,zBoundary)
+
+% plot boundary psiRes
+figure(4)
+plot(boundaryPsiRes,zBoundary)
