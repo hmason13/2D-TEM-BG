@@ -71,19 +71,37 @@ figure(1)
 for n = 1:2:22
   rVals = isopycnalCoords(n,:,1);
   zVals = isopycnalCoords(n,:,2);
-  plot(rVals,zVals);
+  plot(rVals,zVals,Color="black",LineWidth=1.5);
   hold on
 end
 hold off
+title("Density section")
+ylabel("Depth (m)")
+xlabel("Across gyre distance (m)")
+fontsize(16,"points")
 
 % plot surface stress
 figure(2)
-plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius));
+plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
+  LineWidth=2);
+title("Wind stress")
+ylabel("Stress (N m-2)")
+xlabel("Across gyre distance (m)")
+fontsize(16,"points")
 
 % plot boundary buoyancy flux
 figure(3)
-plot(wallBFlux,zBoundary)
+plot(wallBFlux,zBoundary,LineWidth=2)
+title("Buoyancy flux through lateral boundary")
+ylabel("Depth (m)")
+xlabel("Buoyancy flux (m2 s-3)")
+fontsize(16,"points")
 
 % plot boundary psiRes
 figure(4)
-plot(boundaryPsiRes,zBoundary)
+plot(boundaryPsiRes,zBoundary,LineWidth=2)
+title("PsiRes at lateral boundary")
+ylabel("Depth (m)")
+xlabel("PsiRes (m2 s-1)")
+fontsize(16,"points")
+
