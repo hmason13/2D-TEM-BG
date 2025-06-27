@@ -69,8 +69,8 @@ end
 % plot settings
 set(0,"defaultAxesFontName","Dejavu Serif")
 set(0,"defaultTextFontName","Dejavu Serif")
-set(0,"defaultAxesFontSize",10)
-set(0,"defaultTextFontSize",10)
+set(0,"defaultAxesFontSize",16)
+set(0,"defaultTextFontSize",16)
 set(0,"defaultFigureWindowStyle","docked")
 
 % plot isopycnals
@@ -85,6 +85,7 @@ hold off
 title("Density section")
 ylabel("Depth (m)")
 xlabel("Across gyre distance (m)")
+grid on
 
 
 % figure: boundary conditions
@@ -103,6 +104,7 @@ plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
 title("Wind stress")
 ylabel("Stress (N m^{-2})")
 xlabel("Across gyre distance (m)")
+grid on
 
 % plot boundary buoyancy flux
 nexttile
@@ -110,6 +112,7 @@ plot(wallBFlux,zBoundary,LineWidth=2)
 title("Buoyancy flux through lateral boundary")
 ylabel("Depth (m)")
 xlabel("Buoyancy flux (m^2 s^{-3})")
+grid on
 
 % plot boundary psiRes
 nexttile
@@ -117,17 +120,16 @@ plot(boundaryPsiRes,zBoundary,LineWidth=2)
 title("Residual streamfunction at lateral boundary")
 ylabel("Depth (m)")
 xlabel("(m^2 s^{-1})")
+grid on
 
-figName="./plots/testTiledLayout2HiRes";
-if exist(figName, "file")
-  delete(figName)
-end
-figName2="./plots/testTiledLayout2";
-if exist(figName2, "file")
-  delete(figName2)
-end
-% set(gcf,"renderer","painters")
-print(gcf,figName,"-djpeg","-r400")
-print(gcf,figName2,"-djpeg")
-
-gcf
+% figName="./plots/testTiledLayout2HiRes";
+% if exist(figName, "file")
+%   delete(figName)
+% end
+% figName2="./plots/testTiledLayout2";
+% if exist(figName2, "file")
+%   delete(figName2)
+% end
+% % set(gcf,"renderer","painters")
+% print(gcf,figName,"-djpeg","-r400")
+% print(gcf,figName2,"-djpeg")
