@@ -66,6 +66,13 @@ end
 
 
 %% Plot results
+% plot settings
+set(0,"defaultAxesFontName","Dejavu Serif")
+set(0,"defaultTextFontName","Dejavu Serif")
+set(0,"defaultAxesFontSize",10)
+set(0,"defaultTextFontSize",10)
+set(0,"defaultFigureWindowStyle","docked")
+
 % plot isopycnals
 figure(1)
 for n = 1:2:22
@@ -78,30 +85,49 @@ hold off
 title("Density section")
 ylabel("Depth (m)")
 xlabel("Across gyre distance (m)")
-fontsize(16,"points")
+
+
+% figure: boundary conditions
+figure(2)
+tiledlayout("horizontal")
+set(gcf, ...
+  "PaperUnits","inches", ...
+  "PaperPosition",[0.5 0.5 6 4], ...
+  "PaperSize",[7 5], ...
+  "PaperPositionMode","manual")
 
 % plot surface stress
-figure(2)
+nexttile
 plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
   LineWidth=2);
 title("Wind stress")
-ylabel("Stress (N m-2)")
+ylabel("Stress (N m^{-2})")
 xlabel("Across gyre distance (m)")
-fontsize(16,"points")
 
 % plot boundary buoyancy flux
-figure(3)
+nexttile
 plot(wallBFlux,zBoundary,LineWidth=2)
 title("Buoyancy flux through lateral boundary")
 ylabel("Depth (m)")
-xlabel("Buoyancy flux (m2 s-3)")
-fontsize(16,"points")
+xlabel("Buoyancy flux (m^2 s^{-3})")
 
 % plot boundary psiRes
-figure(4)
+nexttile
 plot(boundaryPsiRes,zBoundary,LineWidth=2)
-title("PsiRes at lateral boundary")
+title("Residual streamfunction at lateral boundary")
 ylabel("Depth (m)")
-xlabel("PsiRes (m2 s-1)")
-fontsize(16,"points")
+xlabel("(m^2 s^{-1})")
 
+figName="./plots/testTiledLayout2HiRes";
+if exist(figName, "file")
+  delete(figName)
+end
+figName2="./plots/testTiledLayout2";
+if exist(figName2, "file")
+  delete(figName2)
+end
+% set(gcf,"renderer","painters")
+print(gcf,figName,"-djpeg","-r400")
+print(gcf,figName2,"-djpeg")
+
+gcf
