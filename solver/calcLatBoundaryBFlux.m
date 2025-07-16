@@ -1,10 +1,9 @@
-function B0 = calcLatBoundaryBFlux(zGrid)
+function B0 = calcLatBoundaryBFlux(zGrid,maxBFlux)
 
 % calcLatBoundaryBFlux
-%   Detailed explanation goes here
+%   maxBFlux m2/s3, maximum Buoyancy flux supplied through boundary
 
 %% Parameters
-maxBFlux = 6e-6; % m2/s3, maximum Buoyancy flux supplied through boundary
 BFluxDepthMax = 0; % meters, max and min depths of nonzero boundary flux B0
 BFluxDepthMin = -100;
 

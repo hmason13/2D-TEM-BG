@@ -1,27 +1,34 @@
-function kappa = calcKappa(rPos,zPos,localIsopSlope)
+function kappa = calcKappa(rPos,zPos,localIsopSlope,type,slopeExponent,kRef,kMin)
 
 % calcKappa Summary of this function goes here
-%   Detailed explanation goes here
+%   Given domain coords and bSlope, return kappa
+%   type: is either "constant" for spatially uniform diffusivity
+%         or "decaying" for vertically decaying diffusivity
+%   slopeExponent: 0 for constant diffusivity, 1 for visbeck, etc.
+%   kRef: if "constant" then defines coefficient everywhere
+%         if "decaying" then defines coefficient at surface (less kappaMin)
+%   kMin: only used if "decaying", defines deep water coefficient
+
 
 %% Parameters
-% Standard parameterization
-slopeExponent = 0; % 0 constant kappa, 1 linear dependence on slope, etc.
-kList = [1000, 0, 0, 0, 0]; % m2 / s, 1 value for each slopeExponent
+decayScale = 150; % m, parameter inside exponential
 
-% Custom parameterization
-kappaFloor = 0.1; % m2 / s
+kappaNumericalFloor = 0.1; % m2 / s, prevents dividing by zero
 
 %% Calculate
-% Standard parameterization
-k = kList(1+slopeExponent); % select the relevant constant
-kappa = k * (localIsopSlope).^slopeExponent;
-
-% Custom parameterization
-
+if type == "constant"
+  % Constant diffusivity
+  k = kRef; % select the relevant constant
+  kappa = k * (localIsopSlope).^slopeExponent;
+elseif type == "decaying"
+% Depth decaying diffusivity
+  k = (kRef * exp(zPos/decayScale)) + kMin;
+  kappa = k .* (localIsopSlope).^slopeExponent;
+end
 
 % Apply floor
-if kappa < kappaFloor
-  kappa = kappaFloor
+if kappa < kappaNumericalFloor
+  kappa = kappaNumericalFloor;
 end
 
 end

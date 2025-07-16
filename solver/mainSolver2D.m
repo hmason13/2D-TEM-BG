@@ -10,21 +10,32 @@
 maxRadius = 6e5; % meters
 minRadius = maxRadius/2; % meters
 minDepth = 0; % meters
-maxDepth = -200; % meters
+maxDepth = -400; % meters
 
 % integration
 numIsopycnals = 40; % number of isopycnals to integrate
-dr = 1; % meters; r component of integration step size
+dr = 1.0; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);
 
 % physical
 f0 = 1e-4; % 1 / s
 rho0 = 1025; % kg / m3
 
+% diffusivity
+diffusivityType = "constant"; % either "decaying" or "constant"
+slopeExponent = 0; % 0 gives constant diffusivity, 1 gives visbeck, etc.
+kRef = 1000; % coefficient everywhere (constant) or at surface** (decaying)
+kMin = 100; % used for "decaying", gives deep water coefficent
+% **surface coefficent = kRef+kMin
+% change values other values inside calcKappa.m
+
+% boundary buoyancy flux
+bFluxMaximum = 6e-6; % m2/s3, maximum Buoyancy flux through boundary
+% change other values insdie calcLatBoundaryBFlux.m
 
 %% Calculate the relevant boundary data
 zBoundary = linspace(minDepth,maxDepth,numIsopycnals)';
-wallBFlux = calcLatBoundaryBFlux(zBoundary);
+wallBFlux = calcLatBoundaryBFlux(zBoundary,bFluxMaximum);
 [wallBuoy,wallN2] = calcLatBoundaryBuoy(zBoundary);
 boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
 
@@ -52,7 +63,8 @@ for rStep = 1:nSteps
   kappa = calcKappa( ...
     isopycnalCoords(:,rStep,1), ...
     isopycnalCoords(:,rStep,2), ...
-    isopycnalSlopes(:,rStep));
+    isopycnalSlopes(:,rStep), ...
+    diffusivityType, slopeExponent, kRef, kMin);
 
   % calculate new slope
   slopes = ((tau./f0./rho0) + boundaryPsiRes) ./ kappa;

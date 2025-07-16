@@ -10,7 +10,7 @@
 maxRadius = 6e5; % meters
 minRadius = maxRadius/2; % meters
 minDepth = 0; % meters
-maxDepth = -200; % meters
+maxDepth = -400; % meters
 
 % integration
 numIsopycnals = 40; % number of isopycnals to integrate
@@ -21,10 +21,21 @@ nSteps = round((maxRadius-minRadius)/dr,0);
 f0 = 1e-4; % 1 / s
 rho0 = 1025; % kg / m3
 
+% diffusivity
+diffusivityType = "constant"; % either "decaying" or "constant"
+slopeExponent = 0; % 0 gives constant diffusivity, 1 gives visbeck, etc.
+kRef = 1000; % coefficient everywhere (constant) or at surface* (decaying)
+kMin = 100; % used for "decaying", gives deep water coefficent
+% surface coefficent = Kref+
+% change values other values inside calcKappa.m
+
+% boundary buoyancy flux
+bFluxMaximum = 6e-6; % m2/s3, maximum Buoyancy flux through boundary
+% change other values insdie calcLatBoundaryBFlux.m
 
 %% Calculate the relevant boundary data
 zBoundary = linspace(minDepth,maxDepth,numIsopycnals)';
-wallBFlux = calcLatBoundaryBFlux(zBoundary);
+wallBFlux = calcLatBoundaryBFlux(zBoundary,bFluxMaximum);
 [wallBuoy,wallN2] = calcLatBoundaryBuoy(zBoundary);
 boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
 
@@ -52,7 +63,9 @@ for rStep = 1:nSteps
   kappa = calcKappa( ...
     isopycnalCoords(:,rStep,1), ...
     isopycnalCoords(:,rStep,2), ...
-    isopycnalSlopes(:,rStep));
+    isopycnalSlopes(:,rStep), ...
+    diffusivityType, ...
+    slopeExponent);
 
   % calculate new slope
   slopes = ((tau./f0./rho0) + boundaryPsiRes) ./ kappa;
@@ -69,8 +82,8 @@ end
 % plot settings
 set(0,"defaultAxesFontName","Dejavu Serif")
 set(0,"defaultTextFontName","Dejavu Serif")
-set(0,"defaultAxesFontSize",10)
-set(0,"defaultTextFontSize",10)
+set(0,"defaultAxesFontSize",16)
+set(0,"defaultTextFontSize",16)
 set(0,"defaultFigureWindowStyle","docked")
 
 % plot isopycnals
@@ -85,10 +98,13 @@ hold off
 title("Density section")
 ylabel("Depth (m)")
 xlabel("Across gyre distance (m)")
+grid on
+
+
 % figure: boundary conditions
 figure(2)
 tiledlayout("horizontal")
-set(gcf,"renderer","painters", ...
+set(gcf, ...
   "PaperUnits","inches", ...
   "PaperPosition",[0.5 0.5 6 4], ...
   "PaperSize",[7 5], ...
@@ -101,6 +117,7 @@ plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
 title("Wind stress")
 ylabel("Stress (N m^{-2})")
 xlabel("Across gyre distance (m)")
+grid on
 
 % plot boundary buoyancy flux
 nexttile
@@ -108,6 +125,7 @@ plot(wallBFlux,zBoundary,LineWidth=2)
 title("Buoyancy flux through lateral boundary")
 ylabel("Depth (m)")
 xlabel("Buoyancy flux (m^2 s^{-3})")
+grid on
 
 % plot boundary psiRes
 nexttile
@@ -115,10 +133,16 @@ plot(boundaryPsiRes,zBoundary,LineWidth=2)
 title("Residual streamfunction at lateral boundary")
 ylabel("Depth (m)")
 xlabel("(m^2 s^{-1})")
+grid on
 
-figName="./plots/testTiledLayout.pdf";
-if exist(figName, "file")
-  delete(figName)
-end
-% set(gcf,"renderer","painters")
-print(gcf,"testTiledLa2yout.pdf")
+% figName="./plots/testTiledLayout2HiRes";
+% if exist(figName, "file")
+%   delete(figName)
+% end
+% figName2="./plots/testTiledLayout2";
+% if exist(figName2, "file")
+%   delete(figName2)
+% end
+% % set(gcf,"renderer","painters")
+% print(gcf,figName,"-djpeg","-r400")
+% print(gcf,figName2,"-djpeg")
