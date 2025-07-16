@@ -14,7 +14,7 @@ maxDepth = -400; % meters
 
 % integration
 numIsopycnals = 40; % number of isopycnals to integrate
-dr = 1.0; % meters; r component of integration step size
+dr = 1000.0; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);
 
 % physical

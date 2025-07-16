@@ -9,8 +9,9 @@ maxStress = 0.02; % N / m2
 
 %% Calculate
 r = rPosition/RMax;
-% surfStress = r.^(1/2);
+boundaryDecay = (((1-r).^(1)));
 surfStress = r.^2;
+surfStress = surfStress .* boundaryDecay;
 surfStress = surfStress * maxStress;
 
 end
