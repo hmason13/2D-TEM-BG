@@ -22,7 +22,7 @@ f0 = 1e-4; % 1 / s
 rho0 = 1025; % kg / m3
 
 % diffusivity
-diffusivityType = "constant"; % either "decaying" or "constant"
+% diffusivityType; either "decaying" or "constant", Parent parameter
 slopeExponent = 0; % 0 gives constant diffusivity, 1 gives visbeck, etc.
 kRef = 4000; % coefficient everywhere (constant) or at surface** (decaying)
 kMin = 100; % used for "decaying", gives deep water coefficent
@@ -30,7 +30,7 @@ kMin = 100; % used for "decaying", gives deep water coefficent
 % change values other values inside calcKappa.m
 
 % boundary buoyancy flux
-bFluxMaximum = 0e-6; % m2/s3, maximum Buoyancy flux through boundary
+% bFluxMaximum; m2/s3, maximum Buoyancy flux through boundary, Parent param
 % change other values insdie calcLatBoundaryBFlux.m
 
 %% Calculate the relevant boundary data
@@ -77,53 +77,53 @@ for rStep = 1:nSteps
 end
 
 
-%% Plot results
-% plot settings
-set(0,"defaultAxesFontName","Dejavu Serif")
-set(0,"defaultTextFontName","Dejavu Serif")
-set(0,"defaultAxesFontSize",16)
-set(0,"defaultTextFontSize",16)
-
-% figure: boundary conditions
-figure(1)
-tiledlayout("horizontal")
-
-% plot surface stress
-nexttile
-plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
-  LineWidth=2);
-title("Wind stress")
-ylabel("Stress (N m^{-2})")
-xlabel("Across gyre distance (m)")
-grid on
-
-% plot boundary buoyancy flux
-nexttile
-plot(wallBFlux,zBoundary,LineWidth=2)
-title("Buoyancy flux through lateral boundary")
-ylabel("Depth (m)")
-xlabel("Buoyancy flux (m^2 s^{-3})")
-grid on
-
-% plot boundary psiRes
-nexttile
-plot(boundaryPsiRes,zBoundary,LineWidth=2)
-title("Residual streamfunction at lateral boundary")
-ylabel("Depth (m)")
-xlabel("(m^2 s^{-1})")
-grid on
-
-% figure: density section
-% plot isopycnals
-figure(2)
-for n = 1:2:22
-  rVals = isopycnalCoords(n,:,1);
-  zVals = isopycnalCoords(n,:,2);
-  plot(rVals,zVals,Color="black",LineWidth=1.5);
-  hold on
-end
-hold off
-title("Density section")
-ylabel("Depth (m)")
-xlabel("Across gyre distance (m)")
-grid on
+% %% Plot results
+% % plot settings
+% set(0,"defaultAxesFontName","Dejavu Serif")
+% set(0,"defaultTextFontName","Dejavu Serif")
+% set(0,"defaultAxesFontSize",16)
+% set(0,"defaultTextFontSize",16)
+% 
+% % figure: boundary conditions
+% figure(1)
+% tiledlayout("horizontal")
+% 
+% % plot surface stress
+% nexttile
+% plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
+%   LineWidth=2);
+% title("Wind stress")
+% ylabel("Stress (N m^{-2})")
+% xlabel("Across gyre distance (m)")
+% grid on
+% 
+% % plot boundary buoyancy flux
+% nexttile
+% plot(wallBFlux,zBoundary,LineWidth=2)
+% title("Buoyancy flux through lateral boundary")
+% ylabel("Depth (m)")
+% xlabel("Buoyancy flux (m^2 s^{-3})")
+% grid on
+% 
+% % plot boundary psiRes
+% nexttile
+% plot(boundaryPsiRes,zBoundary,LineWidth=2)
+% title("Residual streamfunction at lateral boundary")
+% ylabel("Depth (m)")
+% xlabel("(m^2 s^{-1})")
+% grid on
+% 
+% % figure: density section
+% % plot isopycnals
+% figure(2)
+% for n = 1:2:22
+%   rVals = isopycnalCoords(n,:,1);
+%   zVals = isopycnalCoords(n,:,2);
+%   plot(rVals,zVals,Color="black",LineWidth=1.5);
+%   hold on
+% end
+% hold off
+% title("Density section")
+% ylabel("Depth (m)")
+% xlabel("Across gyre distance (m)")
+% grid on
