@@ -24,7 +24,7 @@ rho0 = 1025; % kg / m3
 % diffusivity
 % diffusivityType; either "decaying" or "constant", Parent parameter
 slopeExponent = 0; % 0 gives constant diffusivity, 1 gives visbeck, etc.
-kRef = 4000; % coefficient everywhere (constant) or at surface** (decaying)
+kRef = 500; % coefficient everywhere (constant) or at surface** (decaying)
 kMin = 100; % used for "decaying", gives deep water coefficent
 % **surface coefficent = kRef+kMin
 % change values other values inside calcKappa.m
