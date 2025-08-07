@@ -28,28 +28,57 @@ for i = 1:ni
     bFluxMaximum = bSizes(j);
     run("mainSolver2D.m")
 
-    % Add results to plot
+    % Calculate QGPV gradient
+    qgpvXGrid = isopycnalCoords(2:end,:,1)/1000; % km
+    qgpvZGrid = 0.5*(isopycnalCoords(1:end-1,:,2)+isopycnalCoords(2:end,:,2));
+    slopeDifference = isopycnalSlopes(1:end-1,:)-isopycnalSlopes(2:end,:);
+    heightDifference = isopycnalCoords(1:end-1,:,2)-isopycnalCoords(2:end,:,2);
+    qgpv = -f0*slopeDifference./heightDifference;
+
+    % Initialize plot
     cax = nexttile;
-    for n = 1:2:22
+    hold on
+    valMax = 1e-9;
+
+    % Add QGPV shading to plot
+
+    % levs = linspace(-valMax,valMax,50);
+    % s = contourf(isopycnalCoords(2:end,:,1)/1000,qgpvZGrid,qgpv,levs);
+    % cmocean('balance');
+
+    s = pcolor(qgpvXGrid,qgpvZGrid,qgpv);
+    clim([-valMax valMax])
+    % s.FaceColor = "interp";
+    s.EdgeColor = "none";
+    cmocean('balance');
+
+    % Add density contours to plot
+    for n = 1:4:numIsopycnals
       rVals = isopycnalCoords(n,:,1);
       rValsKM = rVals ./ 1000;
       zVals = isopycnalCoords(n,:,2);
-      plot(rValsKM,zVals,Color="black",LineWidth=2.0);
-      ylim([-400 0])
-      cax.LineWidth = 1;
-      cax.GridLineWidth = 1.5;
-      hold on
+      plot(rValsKM,zVals,Color="black",LineWidth=1.5);
     end
-    hold off
-    title("Density section")
+
+    % Format plot
     grid on
+    ylim([-600 0])
+    xlim([300 600])
+    cax.LineWidth = 1;
+    cax.GridLineWidth = 1.5;
+    hold off
 
   end
 end
 
 %% Finalize figure
+% colorbar
+cbar = colorbar;
+cbar.Layout.Tile = "east";
+
+% parent figure attributes
 fig.TileSpacing = "compact";
-fig.Padding = "compact";
+fig.Padding = "loose";
 xlabel(fig,"Across gyre distance (km)", ...
   "FontSize",20, ...
   "FontName","Dejavu Serif");
@@ -77,4 +106,6 @@ set(ax4,"yTickLabels",[])
 title("Decaying diffusivity, Strong boundary flux", ...
   "FontWeight","normal")
 
-exportgraphics(fig,"../plots/proofOfConcept.pdf",ContentType="vector")
+projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+exportgraphics(fig,projLoc+"plots/proofOfConceptImage.pdf",ContentType="image")
+% exportgraphics(fig,projLoc+"plots/proofOfConceptVector.pdf",ContentType="vector")

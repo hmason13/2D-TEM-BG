@@ -28,27 +28,48 @@ for i = 1:ni
     bFluxMaximum = bSizes(j);
     run("mainSolver2D.m")
 
-    % Add results to plot
+    % Calculate QGPV gradient
+    qgpvZGrid = 0.5*(isopycnalCoords(1:end-1,:,2)+isopycnalCoords(2:end,:,2));
+    slopeDifference = isopycnalSlopes(1:end-1,:)-isopycnalSlopes(2:end,:);
+    heightDifference = isopycnalCoords(1:end-1,:,2)-isopycnalCoords(2:end,:,2);
+    qgpv = -f0*slopeDifference./heightDifference;
+
+    % Initialize ax
     cax = nexttile;
-    for n = 1:2:22
+    hold on
+
+    % Add QGPV shading to plot
+    levs = linspace()
+    s = contourf(rValsKM,qgpvZGrid,qgpv);
+    clim([-1.1e-9 1.1e-9]);
+    cmocean('balance');
+
+    % Add density contours to plot
+    for n = 1:4:numIsopycnals
       rVals = isopycnalCoords(n,:,1);
       rValsKM = rVals ./ 1000;
       zVals = isopycnalCoords(n,:,2);
-      plot(rValsKM,zVals,Color="black",LineWidth=2.0);
-      cax.LineWidth = 1;
-      cax.GridLineWidth = 1.5;
-      hold on
+      plot(rValsKM,zVals,Color="black",LineWidth=1.5);
     end
-    hold off
-    title("Density section")
+
+    % Format plot
     grid on
+    ylim([-600 0])
+    cax.LineWidth = 1;
+    cax.GridLineWidth = 1.5;
+    hold off
 
   end
 end
 
 %% Finalize figure
+% colorbar
+cbar = colorbar;
+cbar.Layout.Tile = "east";
+
+% parent figure attributes
 fig.TileSpacing = "compact";
-fig.Padding = "compact";
+fig.Padding = "loose";
 xlabel(fig,"Across gyre distance (km)", ...
   "FontSize",20, ...
   "FontName","Dejavu Serif");
@@ -64,16 +85,18 @@ title("Constant diffusivity, No boundary flux", ...
 ax2 = nexttile(2);
 set(ax2,"xTickLabels",[])
 set(ax2,"yTickLabels",[])
-title("Constant diffusivity, No boundary flux", ...
+title("Constant diffusivity, Strong boundary flux", ...
   "FontWeight","normal")
 
 ax3 = nexttile(3);
-title("Constant diffusivity, No boundary flux", ...
+title("Decaying diffusivity, No boundary flux", ...
   "FontWeight","normal")
 
 ax4 = nexttile(4);
 set(ax4,"yTickLabels",[])
-title("Constant diffusivity, No boundary flux", ...
+title("Decaying diffusivity, Strong boundary flux", ...
   "FontWeight","normal")
 
-exportgraphics(fig,"../plots/proofOfConcept.pdf",ContentType="vector")
+projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+exportgraphics(fig,projLoc+"plots/proofOfConceptImage.pdf",ContentType="image")
+% exportgraphics(fig,projLoc+"plots/proofOfConceptVector.pdf",ContentType="vector")
