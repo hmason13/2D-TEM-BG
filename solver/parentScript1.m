@@ -42,18 +42,20 @@ for i = 1:ni
 
     % Add QGPV shading to plot
 
-    % levs = linspace(-valMax,valMax,50);
-    % s = contourf(isopycnalCoords(2:end,:,1)/1000,qgpvZGrid,qgpv,levs);
-    % cmocean('balance');
-
-    s = pcolor(qgpvXGrid,qgpvZGrid,qgpv);
-    clim([-valMax valMax])
-    % s.FaceColor = "interp";
-    s.EdgeColor = "none";
+    levs = linspace(-valMax,valMax,256);
+    [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
+    clim([-valMax valMax]);
+    c.LineStyle = "none";
     cmocean('balance');
 
+    % s = pcolor(qgpvXGrid,qgpvZGrid,qgpv);
+    % clim([-valMax valMax])
+    % % s.FaceColor = "interp";
+    % s.EdgeColor = "none";
+    % cmocean('balance');
+
     % Add density contours to plot
-    for n = 1:4:numIsopycnals
+    for n = 1:1:numIsopycnals
       rVals = isopycnalCoords(n,:,1);
       rValsKM = rVals ./ 1000;
       zVals = isopycnalCoords(n,:,2);
