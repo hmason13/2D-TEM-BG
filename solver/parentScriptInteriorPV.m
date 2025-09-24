@@ -29,23 +29,33 @@ for i = 1:ni
     run("mainSolver2D.m")
 
     % Calculate QGPV gradient
+    qgpvXGrid = isopycnalCoords(2:end,:,1)/1000; % km
     qgpvZGrid = 0.5*(isopycnalCoords(1:end-1,:,2)+isopycnalCoords(2:end,:,2));
     slopeDifference = isopycnalSlopes(1:end-1,:)-isopycnalSlopes(2:end,:);
     heightDifference = isopycnalCoords(1:end-1,:,2)-isopycnalCoords(2:end,:,2);
     qgpv = -f0*slopeDifference./heightDifference;
 
-    % Initialize ax
+    % Initialize plot
     cax = nexttile;
     hold on
+    valMax = 1e-9;
 
     % Add QGPV shading to plot
-    levs = linspace()
-    s = contourf(rValsKM,qgpvZGrid,qgpv);
-    clim([-1.1e-9 1.1e-9]);
+
+    levs = linspace(-valMax,valMax,256);
+    [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
+    clim([-valMax valMax]);
+    c.LineStyle = "none";
     cmocean('balance');
 
+    % s = pcolor(qgpvXGrid,qgpvZGrid,qgpv);
+    % clim([-valMax valMax])
+    % % s.FaceColor = "interp";
+    % s.EdgeColor = "none";
+    % cmocean('balance');
+
     % Add density contours to plot
-    for n = 1:4:numIsopycnals
+    for n = 1:1:numIsopycnals
       rVals = isopycnalCoords(n,:,1);
       rValsKM = rVals ./ 1000;
       zVals = isopycnalCoords(n,:,2);
@@ -55,6 +65,7 @@ for i = 1:ni
     % Format plot
     grid on
     ylim([-600 0])
+    xlim([300 600])
     cax.LineWidth = 1;
     cax.GridLineWidth = 1.5;
     hold off
