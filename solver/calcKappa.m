@@ -1,4 +1,4 @@
-function kappa = calcKappa(rPos,zPos,localIsopSlope,type,slopeExponent,kRef,kMin)
+function kappa = calcKappa(rPos,zPos,localIsopSlope,type,slopeExponent,cw)
 
 % calcKappa Summary of this function goes here
 %   Given domain coords and bSlope, return kappa
@@ -12,18 +12,30 @@ function kappa = calcKappa(rPos,zPos,localIsopSlope,type,slopeExponent,kRef,kMin
 
 %% Parameters
 decayScale = 150; % m, parameter inside exponential
-
+kMin = 100; % gives deep water value for decaying wintertime profile
+kRefDecay = 500; % coefficient for decaying wintertime profile
+kRefConstant = 4000; % coefficient for constant summertime profile
 kappaNumericalFloor = 0.1; % m2 / s, prevents dividing by zero
 
 %% Calculate
+
 if type == "constant"
   % Constant diffusivity
-  k = kRef; % select the relevant constant
+  k = kRefConstant; % select the relevant constant
   kappa = k * (localIsopSlope).^slopeExponent;
 elseif type == "decaying"
-% Depth decaying diffusivity
-  k = (kRef * exp(zPos/decayScale)) + kMin;
+  % Depth decaying diffusivity
+  k = (kRefDecay * exp(zPos/decayScale)) + kMin;
   kappa = k .* (localIsopSlope).^slopeExponent;
+elseif type == "sicDependent"
+  % sic dependent diffusivity
+  kappaStaticIce = (kRefDecay * exp(zPos/decayScale)) + kMin;
+  kappaMotileIce = kRefConstant;
+  if cw >= 0.7
+    kappa = kappaMotileIce*((1-cw)/0.3) + kappaStaticIce*((cw-0.7)/0.3);
+  else
+    kappa = kappaMotileIce * 1;
+  end
 end
 
 % Apply floor

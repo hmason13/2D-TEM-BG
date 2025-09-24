@@ -14,7 +14,7 @@ maxDepth = -400; % meters
 
 % integration
 numIsopycnals = 17; % number of isopycnals to integrate
-dr = 1000.0; % meters; r component of integration step size
+dr = 100.0; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);
 
 % physical
@@ -23,9 +23,7 @@ rho0 = 1025; % kg / m3
 
 % diffusivity
 % diffusivityType; either "decaying" or "constant", Parent parameter
-slopeExponent = 0; % 0 gives constant diffusivity, 1 gives visbeck, etc.
-kRef = 500; % coefficient everywhere (constant) or at surface** (decaying)
-kMin = 100; % used for "decaying", gives deep water coefficent
+slopeExponent = 0; % 0 gives gm, 1 gives visbeck, etc.
 % **surface coefficent = kRef+kMin
 % change values other values inside calcKappa.m
 
@@ -59,12 +57,13 @@ isopycnalCoords(:,1,1) = maxRadius; % defines initial r coord
 for rStep = 1:nSteps
 
   % determine surface stress and kappa
-  tau = calcSurfaceStress(isopycnalCoords(:,rStep,1),maxRadius,minRadius);
+  tau = calcSurfaceStress(isopycnalCoords(:,rStep,1), ...
+    maxRadius,minRadius,sicSummer,sicWinter);
   kappa = calcKappa( ...
     isopycnalCoords(:,rStep,1), ...
     isopycnalCoords(:,rStep,2), ...
     isopycnalSlopes(:,rStep), ...
-    diffusivityType, slopeExponent, kRef, kMin);
+    diffusivityType, slopeExponent, sicWinter);
 
   % calculate new slope
   slopes = ((tau./f0./rho0) + boundaryPsiRes) ./ kappa;

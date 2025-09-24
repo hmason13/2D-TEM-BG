@@ -5,11 +5,13 @@
 
 %% Initialization
 % Solver loop init
-kTypes = ["constant", "decaying"]; % ni=2
+kTypes = ["constant", "decaying", "sicDependent"];
 bSizes = [0, 6e-6]; % nj=2, m2 / s3, max through lateral boundary
+iceConcentrations = [0.7:0.1:1];
+% iceConcentrations = [0:0.1:1];
 
-ni = length(kTypes);
-nj = length(bSizes);
+ni = length(iceConcentrations);
+nj = length(iceConcentrations);
 
 % Figure init
 set(0,"defaultAxesFontName","Dejavu Serif")
@@ -23,9 +25,13 @@ fig = tiledlayout(ni,nj);
 for i = 1:ni
   for j = 1:nj
 
-    % Run solver
-    diffusivityType = kTypes(i);
-    bFluxMaximum = bSizes(j);
+    % prep solver
+    sicSummer = iceConcentrations(i);
+    sicWinter  = iceConcentrations(j);
+    diffusivityType = kTypes(3); % sea ice varies diffusivity
+    bFluxMaximum = bSizes(1); % zero boundary buoyancy flux
+
+    % run solver
     run("mainSolver2D.m")
 
     % Calculate QGPV gradient
@@ -48,12 +54,6 @@ for i = 1:ni
     c.LineStyle = "none";
     cmocean('balance');
 
-    % s = pcolor(qgpvXGrid,qgpvZGrid,qgpv);
-    % clim([-valMax valMax])
-    % % s.FaceColor = "interp";
-    % s.EdgeColor = "none";
-    % cmocean('balance');
-
     % Add density contours to plot
     for n = 1:1:numIsopycnals
       rVals = isopycnalCoords(n,:,1);
@@ -64,11 +64,16 @@ for i = 1:ni
 
     % Format plot
     grid on
-    ylim([-600 0])
+    ylim([-100 0])
     xlim([300 600])
     cax.LineWidth = 1;
     cax.GridLineWidth = 1.5;
     hold off
+
+    % add labels to plot
+    formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
+    title(formattedTitle);
+    set(gca,"yTickLabels",[]);
 
   end
 end
@@ -88,26 +93,8 @@ ylabel(fig,"Depth (m)", ...
   "FontSize",20, ...
   "FontName","Dejavu Serif");
 
-ax1 = nexttile(1);
-set(ax1,"xTickLabels",[])
-title("Constant diffusivity, No boundary flux", ...
-  "FontWeight","normal")
-
-ax2 = nexttile(2);
-set(ax2,"xTickLabels",[])
-set(ax2,"yTickLabels",[])
-title("Constant diffusivity, Strong boundary flux", ...
-  "FontWeight","normal")
-
-ax3 = nexttile(3);
-title("Decaying diffusivity, No boundary flux", ...
-  "FontWeight","normal")
-
-ax4 = nexttile(4);
-set(ax4,"yTickLabels",[])
-title("Decaying diffusivity, Strong boundary flux", ...
-  "FontWeight","normal")
+hold off
 
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-exportgraphics(fig,projLoc+"plots/proofOfConceptImage.pdf",ContentType="image")
-% exportgraphics(fig,projLoc+"plots/proofOfConceptVector.pdf",ContentType="vector")
+exportgraphics(fig,projLoc+"fwcSections.pdf",ContentType="image")
+% exportgraphics(fig,projLoc+"plots/holdtitleVector.pdf",ContentType="vector")
