@@ -5,13 +5,17 @@
 
 %% Initialization
 % Solver loop init
-kTypes = ["constant", "decaying", "sicDependent"];
+kTypes = ["constantLarge", "constantSmall", ...
+  "decaying", "sicDependent", "sicDependentShifted"];
 bSizes = [0, 6e-6]; % nj=2, m2 / s3, max through lateral boundary
-iceConcentrations = [0.7:0.1:1];
-% iceConcentrations = [0:0.1:1];
+iceConcentrations = 0.6:0.05:1;
+% iceConcentrations = 0:0.1:1;
 
 ni = length(iceConcentrations);
 nj = length(iceConcentrations);
+
+% fwcGrid 1st dim (sicSummer, sicWinter, fwc)
+fwcGrid = zeros(3,length(iceConcentrations),length(iceConcentrations));
 
 % Figure init
 set(0,"defaultAxesFontName","Dejavu Serif")
@@ -19,7 +23,8 @@ set(0,"defaultTextFontName","Dejavu Serif")
 set(0,"defaultAxesFontSize",16)
 set(0,"defaultTextFontSize",16)
 
-fig = tiledlayout(ni,nj);
+% figure(1);
+% fig = tiledlayout(ni,nj);
 
 %% Main loop
 for i = 1:ni
@@ -28,73 +33,128 @@ for i = 1:ni
     % prep solver
     sicSummer = iceConcentrations(i);
     sicWinter  = iceConcentrations(j);
-    diffusivityType = kTypes(3); % sea ice varies diffusivity
+    diffusivityType = "sicDependentShifted"; % diffusivity type
     bFluxMaximum = bSizes(1); % zero boundary buoyancy flux
 
     % run solver
     run("mainSolver2D.m")
 
     % Calculate QGPV gradient
-    qgpvXGrid = isopycnalCoords(2:end,:,1)/1000; % km
-    qgpvZGrid = 0.5*(isopycnalCoords(1:end-1,:,2)+isopycnalCoords(2:end,:,2));
-    slopeDifference = isopycnalSlopes(1:end-1,:)-isopycnalSlopes(2:end,:);
-    heightDifference = isopycnalCoords(1:end-1,:,2)-isopycnalCoords(2:end,:,2);
-    qgpv = -f0*slopeDifference./heightDifference;
+    % qgpvXGrid = isopycnalCoords(2:end,:,1)/1000; % km
+    % qgpvZGrid = 0.5*(isopycnalCoords(1:end-1,:,2)+isopycnalCoords(2:end,:,2));
+    % slopeDifference = isopycnalSlopes(1:end-1,:)-isopycnalSlopes(2:end,:);
+    % heightDifference = isopycnalCoords(1:end-1,:,2)-isopycnalCoords(2:end,:,2);
+    % qgpv = -f0*slopeDifference./heightDifference;
 
-    % Initialize plot
-    cax = nexttile;
-    hold on
-    valMax = 1e-9;
-
-    % Add QGPV shading to plot
-
-    levs = linspace(-valMax,valMax,256);
-    [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
-    clim([-valMax valMax]);
-    c.LineStyle = "none";
-    cmocean('balance');
-
-    % Add density contours to plot
-    for n = 1:1:numIsopycnals
-      rVals = isopycnalCoords(n,:,1);
-      rValsKM = rVals ./ 1000;
-      zVals = isopycnalCoords(n,:,2);
-      plot(rValsKM,zVals,Color="black",LineWidth=1.5);
+    % Calculate freshwater volume in meters cubed, then convert
+    % integrate down to isopycnal @ 10m depth at boundary
+    % multiply by salinity anomaly ratio?: saltFrac = deltaS/S_ref = 5/34, eq31 MST16
+    saltFrac = 1.0;
+    fwc = 0;
+    for ri = 1:nSteps
+      fwc = fwc + (-isopycnalCoords(2,ri,2) ... % z at index ri
+                    *isopycnalCoords(2,ri,1) ... % r at index ri
+                    *dr*(2*pi)); % cell width
+    end
+    fwcGrid(1,i,j) = sicSummer;
+    fwcGrid(2,i,j) = sicWinter;
+    fwcGrid(3,i,j) = fwc * saltFrac / 1.0e9; % from m3 to km3
+    if sicSummer > sicWinter
+      fwcGrid(3,i,j) = nan; % nan out unphysical parameter space
     end
 
-    % Format plot
-    grid on
-    ylim([-100 0])
-    xlim([300 600])
-    cax.LineWidth = 1;
-    cax.GridLineWidth = 1.5;
-    hold off
-
-    % add labels to plot
-    formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
-    title(formattedTitle);
-    set(gca,"yTickLabels",[]);
+    % % Initialize section plot
+    % cax = nexttile;
+    % hold on
+    % valMax = 1e-9;
+    % 
+    % % Add QGPV shading to sections
+    % levs = linspace(-valMax,valMax,256);
+    % [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
+    % clim([-valMax valMax]);
+    % c.LineStyle = "none";
+    % cmocean('balance');
+    % 
+    % % Add density contours to sections
+    % for n = 1:1:numIsopycnals
+    %   rVals = isopycnalCoords(n,:,1);
+    %   rValsKM = rVals ./ 1000;
+    %   zVals = isopycnalCoords(n,:,2);
+    %   plot(rValsKM,zVals,Color="black",LineWidth=1.5);
+    % end
+    % 
+    % % Format sections
+    % grid on
+    % ylim([-100 0])
+    % xlim([300 600])
+    % cax.LineWidth = 1;
+    % cax.GridLineWidth = 1.5;
+    % hold off
+    % 
+    % % add labels to plot
+    % formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
+    % title(formattedTitle);
+    % set(gca,"yTickLabels",[]);
 
   end
 end
 
-%% Finalize figure
-% colorbar
-cbar = colorbar;
-cbar.Layout.Tile = "east";
-
-% parent figure attributes
-fig.TileSpacing = "compact";
-fig.Padding = "loose";
-xlabel(fig,"Across gyre distance (km)", ...
-  "FontSize",20, ...
-  "FontName","Dejavu Serif");
-ylabel(fig,"Depth (m)", ...
-  "FontSize",20, ...
-  "FontName","Dejavu Serif");
-
-hold off
-
-projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-exportgraphics(fig,projLoc+"fwcSections.pdf",ContentType="image")
+%% Finalize Isopycnal Section Figure
+% % colorbar
+% cbar = colorbar;
+% cbar.Layout.Tile = "east";
+% 
+% % parent figure attributes
+% fig.TileSpacing = "compact";
+% fig.Padding = "loose";
+% xlabel(fig,"Across gyre distance (km)", ...
+%   "FontSize",20, ...
+%   "FontName","Dejavu Serif");
+% ylabel(fig,"Depth (m)", ...
+%   "FontSize",20, ...
+%   "FontName","Dejavu Serif");
+% 
+% hold off
+% 
+% projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+% exportgraphics(figure(1),projLoc+"plots/fwcSections.pdf",ContentType="image")
 % exportgraphics(fig,projLoc+"plots/holdtitleVector.pdf",ContentType="vector")
+
+%% Finalize Heatmap Figure
+% Construct fwc heatmap plot
+figure(2)
+fwcGridScaled = ones(size(fwcGrid));
+fwcGridScaled(3,:,:) = fwcGrid(3,:,:) / 1e3; % formatting, factor in CellLabelFormat
+fig2 = heatmap(squeeze(fwcGridScaled(3,:,:))', ...
+  "FontName","Dejavu Serif", ...
+  "FontSize",20, ...
+  "yLabel","Winter SIC", ...
+  "xLabel","Summer SIC", ...
+  "GridVisible","off", ...
+  "MissingDataColor","w", ...
+  "MissingDataLabel", " ", ...
+  "ColorbarVisible","off", ...
+  "CellLabelFormat", "%.0f,000 km^{-3}", ...
+  "ColorLimits", [11,70]);
+
+% Format table labels
+xlabs = cell(1,length(iceConcentrations));
+ylabs = cell(1,length(iceConcentrations));
+for i = 1:length(xlabs)
+  ylabs{i} = sprintf("%d%%",100*iceConcentrations(i));
+  xlabs{i} = sprintf("%d%%",100*iceConcentrations(i));
+end
+fig2.XDisplayLabels = xlabs;
+fig2.YDisplayLabels = ylabs;
+
+% Save figure
+projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+saveTitle = "plots/fwcHeatmap"+diffusivityType+".pdf";
+exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
+
+% Save figure with a figure title
+fig2.Title = "Freshwater Volume:    \kappa = "+diffusivityType;
+saveTitle = "plots/fwcHeatmap"+diffusivityType+"wTitle.pdf";
+exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
+% exportgraphics(figure(2),projLoc+saveTitle,ContentType="vector")
+

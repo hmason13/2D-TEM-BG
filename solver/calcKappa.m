@@ -15,13 +15,18 @@ decayScale = 150; % m, parameter inside exponential
 kMin = 100; % gives deep water value for decaying wintertime profile
 kRefDecay = 500; % coefficient for decaying wintertime profile
 kRefConstant = 4000; % coefficient for constant summertime profile
+kRefConstantSmall = 500; % coefficient for small constant value
 kappaNumericalFloor = 0.1; % m2 / s, prevents dividing by zero
 
 %% Calculate
 
-if type == "constant"
+if type == "constantLarge"
   % Constant diffusivity
   k = kRefConstant; % select the relevant constant
+  kappa = k * (localIsopSlope).^slopeExponent;
+elseif type == "constantSmall"
+  % Smaller constant diffusivity
+  k = kRefConstantSmall;
   kappa = k * (localIsopSlope).^slopeExponent;
 elseif type == "decaying"
   % Depth decaying diffusivity
@@ -33,6 +38,21 @@ elseif type == "sicDependent"
   kappaMotileIce = kRefConstant;
   if cw >= 0.7
     kappa = kappaMotileIce*((1-cw)/0.3) + kappaStaticIce*((cw-0.7)/0.3);
+  else
+    kappa = kappaMotileIce * 1;
+  end
+elseif type == "sicDependentShifted"
+  % sic dependent diffusivity, transition begins at 90% concentration
+  kappaStaticIce = (kRefDecay * exp(zPos/decayScale)) + kMin;
+  kappaMotileIce = kRefConstant;
+  icStart = 0.85;
+  icEnd = 0.65;
+  icRange = icStart-icEnd;
+  if cw >= icStart
+    kappa = kappaStaticIce;
+  elseif cw >= icEnd
+    kappa = kappaMotileIce*((icStart-cw)/icRange) ...
+            + kappaStaticIce*((cw-icEnd)/icRange);
   else
     kappa = kappaMotileIce * 1;
   end

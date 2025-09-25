@@ -8,12 +8,12 @@
 %% Parameters
 % domain
 maxRadius = 6e5; % meters
-minRadius = maxRadius/2; % meters
+minRadius = 1; % meters
 minDepth = 0; % meters
-maxDepth = -400; % meters
+maxDepth = -50; % meters
 
 % integration
-numIsopycnals = 17; % number of isopycnals to integrate
+numIsopycnals = 6; % number of isopycnals to integrate
 dr = 100.0; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);
 

@@ -7,7 +7,7 @@ function surfStress = calcSurfaceStress(rPosition,RMax,RMin,cs,cw)
 %   cw = winter sea ice concentration
 
 %% Parameters
-maxStress = 0.02; % N / m2
+maxStress = 0.015; % N / m2
 
 %% Calculate
 r = rPosition/RMax;
