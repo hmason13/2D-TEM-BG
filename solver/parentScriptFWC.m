@@ -135,7 +135,7 @@ fig2 = heatmap(squeeze(fwcGridScaled(3,:,:))', ...
   "MissingDataLabel", " ", ...
   "ColorbarVisible","off", ...
   "CellLabelFormat", "%.0f,000 km^{-3}", ...
-  "ColorLimits", [11,70]);
+  "ColorLimits", [11,65]);
 
 % Format table labels
 xlabs = cell(1,length(iceConcentrations));
@@ -154,6 +154,11 @@ exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
 
 % Save figure with a figure title
 fig2.Title = "Freshwater Volume:    \kappa = "+diffusivityType;
+if diffusivityType == "sicDependentShifted"
+  fig2.Title = "Freshwater Volume, modulated eddies";
+elseif diffusivityType == "constantSmall"
+  fig2.Title = "Freshwater Volume, independent eddies";
+end
 saveTitle = "plots/fwcHeatmap"+diffusivityType+"wTitle.pdf";
 exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
 % exportgraphics(figure(2),projLoc+saveTitle,ContentType="vector")

@@ -1,4 +1,4 @@
-function [bProfile,N2Profile] = calcLatBoundaryBuoy(zGrid)
+function [bProfile,N2Profile,rhoProfile] = calcLatBoundaryBuoy(zGrid)
 
 % calcLatBoundaryBuoy Summary of this function goes here
 %   Detailed explanation goes here

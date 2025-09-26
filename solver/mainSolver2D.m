@@ -34,7 +34,7 @@ slopeExponent = 0; % 0 gives gm, 1 gives visbeck, etc.
 %% Calculate the relevant boundary data
 zBoundary = linspace(minDepth,maxDepth,numIsopycnals)';
 wallBFlux = calcLatBoundaryBFlux(zBoundary,bFluxMaximum);
-[wallBuoy,wallN2] = calcLatBoundaryBuoy(zBoundary);
+[wallBuoy,wallN2,wallRho] = calcLatBoundaryBuoy(zBoundary);
 boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
 
 
