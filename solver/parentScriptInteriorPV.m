@@ -5,8 +5,10 @@
 
 %% Initialization
 % Solver loop init
-kTypes = ["constant", "decaying"]; % ni=2
+kTypes = ["constantSmall", "decaying"]; % ni=2
 bSizes = [0, 6e-6]; % nj=2, m2 / s3, max through lateral boundary
+sicWinter = 0.9;
+sicSummer = 0.5; % for the current BG surface stress regime
 
 ni = length(kTypes);
 nj = length(bSizes);
@@ -64,7 +66,7 @@ for i = 1:ni
 
     % Format plot
     grid on
-    ylim([-600 0])
+    ylim([-300 0])
     xlim([300 600])
     cax.LineWidth = 1;
     cax.GridLineWidth = 1.5;
@@ -90,24 +92,24 @@ ylabel(fig,"Depth (m)", ...
 
 ax1 = nexttile(1);
 set(ax1,"xTickLabels",[])
-title("Constant diffusivity, No boundary flux", ...
+title("Constant \kappa, No boundary flux", ...
   "FontWeight","normal")
 
 ax2 = nexttile(2);
 set(ax2,"xTickLabels",[])
 set(ax2,"yTickLabels",[])
-title("Constant diffusivity, Strong boundary flux", ...
+title("Constant \kappa, Strong boundary flux", ...
   "FontWeight","normal")
 
 ax3 = nexttile(3);
-title("Decaying diffusivity, No boundary flux", ...
+title("Decaying \kappa, No boundary flux", ...
   "FontWeight","normal")
 
 ax4 = nexttile(4);
 set(ax4,"yTickLabels",[])
-title("Decaying diffusivity, Strong boundary flux", ...
+title("Decaying \kappa, Strong boundary flux", ...
   "FontWeight","normal")
 
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-exportgraphics(fig,projLoc+"plots/proofOfConceptImage.pdf",ContentType="image")
+exportgraphics(fig,projLoc+"plots/qgpvSectionsPrelm.pdf",ContentType="image")
 % exportgraphics(fig,projLoc+"plots/proofOfConceptVector.pdf",ContentType="vector")
