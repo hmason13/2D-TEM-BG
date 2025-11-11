@@ -15,7 +15,7 @@ ni = length(iceConcentrations);
 nj = length(iceConcentrations);
 
 % fwcGrid 1st dim (sicSummer, sicWinter, fwc)
-fwcGrid = zeros(3,length(iceConcentrations),length(iceConcentrations));
+fwcGrid = zeros(4,length(iceConcentrations),length(iceConcentrations));
 
 % Figure init
 set(0,"defaultAxesFontName","Dejavu Serif")
@@ -33,7 +33,7 @@ for i = 1:ni
     % prep solver
     sicSummer = iceConcentrations(i);
     sicWinter  = iceConcentrations(j);
-    diffusivityType = "sicDependentShifted"; % diffusivity type
+    diffusivityType = "constantSmall"; % diffusivity type
     bFluxMaximum = bSizes(1); % zero boundary buoyancy flux
 
     % run solver
@@ -47,20 +47,35 @@ for i = 1:ni
     % qgpv = -f0*slopeDifference./heightDifference;
 
     % Calculate freshwater volume in meters cubed, then convert
-    % integrate down to isopycnal @ 10m depth at boundary
-    % multiply by salinity anomaly ratio?: saltFrac = deltaS/S_ref = 5/34, eq31 MST16
+    % 1) integrate down to isopycnal @ 10m depth at boundary (saltFrac=1)
     saltFrac = 1.0;
     fwc = 0;
+    depthIndex = 2; % note that first isopycnal starts at 0m depth
     for ri = 1:nSteps
-      fwc = fwc + (-isopycnalCoords(2,ri,2) ... % z at index ri
-                    *isopycnalCoords(2,ri,1) ... % r at index ri
+      fwc = fwc + (-isopycnalCoords(depthIndex,ri,2) ... % z at index ri
+                    *isopycnalCoords(depthIndex,ri,1) ... % r at index ri
                     *dr*(2*pi)); % cell width
     end
-    fwcGrid(1,i,j) = sicSummer;
-    fwcGrid(2,i,j) = sicWinter;
     fwcGrid(3,i,j) = fwc * saltFrac / 1.0e9; % from m3 to km3
+
+    % 2) integrate down to halocline @ 100m(?) depth at boundary (saltFrac=5/34)
+    % saltFrac = deltaS/S_ref = 5/34, eq31 MST16
+    saltFrac = 5.0/34;
+    fwc = 0;
+    depthIndex = 11; % note that first isopycnal starts at 0m depth
+    for ri = 1:nSteps
+      fwc = fwc + (-isopycnalCoords(depthIndex,ri,2) ... % z at index ri
+                    *isopycnalCoords(depthIndex,ri,1) ... % r at index ri
+                    *dr*(2*pi)); % cell width
+    end
+    fwcGrid(4,i,j) = fwc * saltFrac / 1.0e9; % from m3 to km3
+
+    fwcGrid(1,i,j) = sicSummer; % add SIC labels for each FW value
+    fwcGrid(2,i,j) = sicWinter;
+    
     if sicSummer > sicWinter
       fwcGrid(3,i,j) = nan; % nan out unphysical parameter space
+      fwcGrid(4,i,j) = nan;
     end
 
     % % Initialize section plot

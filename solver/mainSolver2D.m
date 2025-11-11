@@ -8,15 +8,16 @@
 %% Parameters
 % domain
 maxRadius = 6e5; % meters
-minRadius = 3e5; % meters
-% minDepth = 0; % meters
-% maxDepth = -50; % meters
-minDepth = 0;
-maxDepth = -160;
+% minRadius = 3e5; % meters Interior PV parent setting
+minRadius = 100; % meters, FWC parent setting, stop short of center
+minDepth = 0; % FWC parent setting
+maxDepth = -100; % FWC parent setting
+% minDepth = 0; % Interior PV parent setting
+% maxDepth = -160; Interior PV parent setting
 
 % integration
-numIsopycnals = 9;
-% numIsopycnals = 6; % number of isopycnals to integrate
+% numIsopycnals = 9; % PV parent setting
+numIsopycnals = 11; % FWC parent setting
 dr = 100.0; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);
 
