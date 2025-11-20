@@ -50,7 +50,7 @@ for i = 1:ni
     % 1) integrate down to isopycnal @ 10m depth at boundary (saltFrac=1)
     saltFrac = 1.0;
     fwc = 0;
-    depthIndex = 11; % note that first isopycnal starts at 0m depth
+    depthIndex = 2; % note that first isopycnal starts at 0m depth
     for ri = 1:nSteps
       fwc = fwc + (-isopycnalCoords(depthIndex,ri,2) ... % z at index ri
                     *isopycnalCoords(depthIndex,ri,1) ... % r at index ri
@@ -70,45 +70,48 @@ for i = 1:ni
     end
     fwcGrid(4,i,j) = fwc * saltFrac / 1.0e9; % from m3 to km3
 
-    fwcGrid(1,i,j) = sicSummer; % add SIC labels for each 
+    fwcGrid(1,i,j) = sicSummer; % add SIC labels for each FW value
     fwcGrid(2,i,j) = sicWinter;
     
     if sicSummer > sicWinter
       fwcGrid(3,i,j) = nan; % nan out unphysical parameter space
+      fwcGrid(4,i,j) = nan;
     end
 
-    % % Initialize section plot
-    % cax = nexttile;
-    % hold on
-    % valMax = 1e-9;
-    % 
-    % % Add QGPV shading to sections
-    % levs = linspace(-valMax,valMax,256);
-    % [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
-    % clim([-valMax valMax]);
-    % c.LineStyle = "none";
-    % cmocean('balance');
-    % 
-    % % Add density contours to sections
-    % for n = 1:1:numIsopycnals
-    %   rVals = isopycnalCoords(n,:,1);
-    %   rValsKM = rVals ./ 1000;
-    %   zVals = isopycnalCoords(n,:,2);
-    %   plot(rValsKM,zVals,Color="black",LineWidth=1.5);
-    % end
-    % 
-    % % Format sections
-    % grid on
-    % ylim([-100 0])
-    % xlim([300 600])
-    % cax.LineWidth = 1;
-    % cax.GridLineWidth = 1.5;
-    % hold off
-    % 
-    % % add labels to plot
-    % formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
-    % title(formattedTitle);
-    % set(gca,"yTickLabels",[]);
+    %% Two demonstrative section plots
+    targetCW = [0.9, 0.6];
+    targetCS = [0.6];
+
+    if ismember(sicSummer,targetCS) && ismember(sicWinter,targetCW)
+      figure(3);
+      hold on
+
+      % Add density contours to sections
+      for n = 1:1:numIsopycnals
+        rVals = isopycnalCoords(n,:,1);
+        rValsKM = rVals ./ 1000;
+        zVals = isopycnalCoords(n,:,2);
+        plot(rValsKM,zVals,Color="black",LineWidth=1.5);
+      end
+
+      % Format sections
+      grid on
+      ylim([-200 0])
+      xlim([0 600])
+      cax.LineWidth = 1;
+      cax.GridLineWidth = 1.5;
+
+      % add labels to plot
+      formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
+      title(formattedTitle);
+      set(gca,"yTickLabels",[]);
+
+      projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+saveTitle = "plots/fwcHeatmap"+diffusivityType+".pdf";
+exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
+      hold off
+      clf(3)
+    end
 
   end
 end

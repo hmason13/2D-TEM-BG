@@ -78,38 +78,49 @@ for i = 1:ni
       fwcGrid(4,i,j) = nan;
     end
 
-    % % Initialize section plot
-    % cax = nexttile;
-    % hold on
-    % valMax = 1e-9;
-    % 
-    % % Add QGPV shading to sections
-    % levs = linspace(-valMax,valMax,256);
-    % [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
-    % clim([-valMax valMax]);
-    % c.LineStyle = "none";
-    % cmocean('balance');
-    % 
-    % % Add density contours to sections
-    % for n = 1:1:numIsopycnals
-    %   rVals = isopycnalCoords(n,:,1);
-    %   rValsKM = rVals ./ 1000;
-    %   zVals = isopycnalCoords(n,:,2);
-    %   plot(rValsKM,zVals,Color="black",LineWidth=1.5);
-    % end
-    % 
-    % % Format sections
-    % grid on
-    % ylim([-100 0])
-    % xlim([300 600])
-    % cax.LineWidth = 1;
-    % cax.GridLineWidth = 1.5;
-    % hold off
-    % 
-    % % add labels to plot
-    % formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
-    % title(formattedTitle);
-    % set(gca,"yTickLabels",[]);
+    %% Two demonstrative section plots
+    targetCW = [0.9, 0.6];
+    targetCS = [0.6];
+
+    if ismember(sicSummer,targetCS) && ismember(sicWinter,targetCW)
+      figure(3);
+      clf(3);
+      hold on
+
+      % Add density contours to sections
+      for n = 1:2:numIsopycnals
+        rVals = isopycnalCoords(n,:,1);
+        rValsKM = rVals ./ 1000;
+        zVals = isopycnalCoords(n,:,2);
+        plot(rValsKM,zVals,Color="black",LineWidth=1.5);
+      end
+
+      % Format sections
+      grid on
+      ylim([-200 0])
+      xlim([0 600])
+      cax.LineWidth = 1.5;
+      cax.GridLineWidth = 1.5;
+
+      % add labels to plot
+      formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
+      xlabel("Across channel distance (km)");
+      ylabel("Depth (m)")
+
+      % save without title
+      saveString1 = string(100*sicWinter);
+      saveString2 = string(100*sicSummer);
+      projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+      saveTitle = "plots/exDensitySection_cwcs-"+saveString1+saveString2+".pdf";
+      exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
+
+      % save with title
+      title(formattedTitle);
+      saveTitle = "plots/exDensitySection_cwcs-"+saveString1+saveString2+"_wTitle.pdf";
+      exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
+      
+      hold off
+    end
 
   end
 end
