@@ -23,6 +23,11 @@ set(0,"defaultTextFontName","Dejavu Serif")
 set(0,"defaultAxesFontSize",16)
 set(0,"defaultTextFontSize",16)
 
+% Two demo density section plot init
+demoSectionFig = tiledlayout(1,2);
+clf(demoSectionFig);
+targetSIC = [0.6, 0.9];
+
 % figure(1);
 % fig = tiledlayout(ni,nj);
 
@@ -78,13 +83,11 @@ for i = 1:ni
       fwcGrid(4,i,j) = nan;
     end
 
-    %% Two demonstrative section plots
-    targetCW = [0.9, 0.6];
-    targetCS = [0.6];
-
-    if ismember(sicSummer,targetCS) && ismember(sicWinter,targetCW)
-      figure(3);
-      clf(3);
+    %% Plot demo density sections
+    if (ismember(sicSummer,targetSIC) && ...
+        ismember(sicWinter,targetSIC) && ...
+        sicSummer == sicWinter)
+      cax = nexttile;
       hold on
 
       % Add density contours to sections
@@ -102,22 +105,10 @@ for i = 1:ni
       cax.LineWidth = 1.5;
       cax.GridLineWidth = 1.5;
 
-      % add labels to plot
-      formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
-      xlabel("Across channel distance (km)");
-      ylabel("Depth (m)")
-
-      % save without title
-      saveString1 = string(100*sicWinter);
-      saveString2 = string(100*sicSummer);
-      projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-      saveTitle = "plots/exDensitySection_cwcs-"+saveString1+saveString2+".pdf";
-      exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
-
-      % save with title
-      title(formattedTitle);
-      saveTitle = "plots/exDensitySection_cwcs-"+saveString1+saveString2+"_wTitle.pdf";
-      exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
+      % % add labels to plot
+      % formattedTitle = sprintf("cw = %d, cs = %d",100*sicWinter,100*sicSummer);
+      % xlabel("Across channel distance (km)");
+      % ylabel("Depth (m)")
       
       hold off
     end
@@ -125,30 +116,30 @@ for i = 1:ni
   end
 end
 
-%% Finalize Isopycnal Section Figure
-% % colorbar
-% cbar = colorbar;
-% cbar.Layout.Tile = "east";
-% 
-% % parent figure attributes
-% fig.TileSpacing = "compact";
-% fig.Padding = "loose";
-% xlabel(fig,"Across gyre distance (km)", ...
-%   "FontSize",20, ...
-%   "FontName","Dejavu Serif");
-% ylabel(fig,"Depth (m)", ...
-%   "FontSize",20, ...
-%   "FontName","Dejavu Serif");
-% 
-% hold off
-% 
-% projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-% exportgraphics(figure(1),projLoc+"plots/fwcSections.pdf",ContentType="image")
-% exportgraphics(fig,projLoc+"plots/holdtitleVector.pdf",ContentType="vector")
+%% Finalize demo density sections
+
+% parent figure attributes
+demoSectionFig.TileSpacing = "compact";
+% demoSectionFig.Padding = "loose";
+xlabel(demoSectionFig,"Across gyre distance (km)", ...
+  "FontSize",20, ...
+  "FontName","Dejavu Serif");
+ylabel(demoSectionFig,"Depth (m)", ...
+  "FontSize",20, ...
+  "FontName","Dejavu Serif");
+set(cax,"yTickLabel",[]);
+
+% save parent figure
+s1 = string(100*targetSIC(1));
+s2 = string(100*targetSIC(2));
+projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+saveTitle = "plots/demoDensitySections_sic-"+s1+s2+"_ktype-"+diffusivityType+".pdf";
+exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
 
 %% Finalize Heatmap Figure
 % Construct fwc heatmap plot
 figure(2)
+clf(2);
 fwcGridScaled = ones(size(fwcGrid));
 fwcGridScaled(3,:,:) = fwcGrid(3,:,:) / 1e3; % formatting, factor in CellLabelFormat
 fig2 = heatmap(squeeze(fwcGridScaled(3,:,:))', ...
