@@ -38,7 +38,7 @@ for i = 1:ni
     % prep solver
     sicSummer = iceConcentrations(i);
     sicWinter  = iceConcentrations(j);
-    diffusivityType = "constantSmall"; % diffusivity type
+    diffusivityType = "decaying"; % diffusivity type
     bFluxMaximum = bSizes(1); % zero boundary buoyancy flux
 
     % run solver
@@ -172,9 +172,11 @@ exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
 % Save figure with a figure title
 fig2.Title = "Freshwater Volume:    \kappa = "+diffusivityType;
 if diffusivityType == "sicDependentShifted"
-  fig2.Title = "Freshwater Volume, modulated eddies";
+  fig2.Title = "Freshwater Volume, ice-modulated eddies";
 elseif diffusivityType == "constantSmall"
-  fig2.Title = "Freshwater Volume, independent eddies";
+  fig2.Title = "Freshwater Volume, constant eddies";
+elseif diffusivityType == "decaying"
+  fig2.Title = "Freshwater Volume, decaying eddies";
 end
 saveTitle = "plots/fwcHeatmap"+diffusivityType+"wTitle.pdf";
 exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")

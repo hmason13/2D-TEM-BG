@@ -11,7 +11,7 @@ function kappa = calcKappa(rPos,zPos,localIsopSlope,type,slopeExponent,cw)
 
 
 %% Parameters
-decayScale = 150; % m, parameter inside exponential
+decayScale = 200; % m, parameter inside exponential
 kMin = 100; % gives deep water value for decaying wintertime profile
 kRefDecay = 500; % coefficient for decaying wintertime profile
 kRefConstant = 4000; % coefficient for constant summertime profile
