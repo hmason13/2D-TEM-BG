@@ -9,7 +9,7 @@
 % domain
 maxRadius = 6e5; % meters
 % minRadius = 3e5; % meters Interior PV parent setting
-minRadius = 100; % meters, FWC parent setting, stop short of center
+minRadius = 10; % meters, FWC parent setting, stop short of center
 minDepth = 0; % FWC parent setting
 maxDepth = -100; % FWC parent setting
 % minDepth = 0; % Interior PV parent setting
