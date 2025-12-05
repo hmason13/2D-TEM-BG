@@ -66,7 +66,7 @@ ax.YColor = [0 0 0];
 ax.YLim = [15 101];
 
 % Both
-xlabel("Years since 2000");
+xlabel("Years elapsed");
 legend("Location","west");
 
 hold off
