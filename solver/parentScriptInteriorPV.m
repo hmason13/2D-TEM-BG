@@ -13,7 +13,7 @@ sicSummer = 0.5; % for the current BG surface stress regime
 ni = length(kTypes);
 nj = length(bSizes);
 
-% Figure init
+% QGPV section init
 set(0,"defaultAxesFontName","Dejavu Serif")
 set(0,"defaultTextFontName","Dejavu Serif")
 set(0,"defaultAxesFontSize",16)
@@ -48,7 +48,7 @@ for i = 1:ni
     [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
     clim([-valMax valMax]);
     c.LineStyle = "none";
-    cmocean('balance');
+    cmocean('curl');
 
     % s = pcolor(qgpvXGrid,qgpvZGrid,qgpv);
     % clim([-valMax valMax])
@@ -92,22 +92,22 @@ ylabel(fig,"Depth (m)", ...
 
 ax1 = nexttile(1);
 set(ax1,"xTickLabels",[])
-title("Constant \kappa, No boundary flux", ...
+title("Constant K, No boundary flux", ...
   "FontWeight","normal")
 
 ax2 = nexttile(2);
 set(ax2,"xTickLabels",[])
 set(ax2,"yTickLabels",[])
-title("Constant \kappa, Strong boundary flux", ...
+title("Constant K, Strong boundary flux", ...
   "FontWeight","normal")
 
 ax3 = nexttile(3);
-title("Decaying \kappa, No boundary flux", ...
+title("Decaying K, No boundary flux", ...
   "FontWeight","normal")
 
 ax4 = nexttile(4);
 set(ax4,"yTickLabels",[])
-title("Decaying \kappa, Strong boundary flux", ...
+title("Decaying K, Strong boundary flux", ...
   "FontWeight","normal")
 
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
