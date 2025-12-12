@@ -28,7 +28,7 @@ for i = 1:ni
     % Run solver
     diffusivityType = kTypes(i);
     bFluxMaximum = bSizes(j);
-    run("mainSolver2D.m")
+    run("mainSolver2D_QGPV.m")
 
     % Calculate QGPV gradient
     qgpvXGrid = isopycnalCoords(2:end,:,1)/1000; % km
@@ -40,12 +40,12 @@ for i = 1:ni
     % Initialize plot
     cax = nexttile;
     hold on
-    valMax = 1e-9;
+    valMax = 0.5e-9 / 1e-9 ; % scaling factor included
 
     % Add QGPV shading to plot
 
     levs = linspace(-valMax,valMax,256);
-    [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv,levs);
+    [m,c] = contourf(qgpvXGrid,qgpvZGrid,qgpv./1e-9,levs); % scaling factor included
     clim([-valMax valMax]);
     c.LineStyle = "none";
     cmocean('curl');
@@ -79,6 +79,8 @@ end
 % colorbar
 cbar = colorbar;
 cbar.Layout.Tile = "east";
+set(cbar,"YTick",[-0.4,-0.2,0.0,0.2,0.4])
+cbar.Title.String = "  m^{-1}s^{-1}10^{-10}"; % Label includes scaling factor
 
 % parent figure attributes
 fig.TileSpacing = "compact";
