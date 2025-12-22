@@ -6,7 +6,7 @@
 %% Initialization
 % Solver loop init
 kTypes = ["constantSmall", "decaying"]; % ni=2
-bSizes = [0, 6e-6]; % nj=2, m2 / s3, max through lateral boundary
+bSizes = [0.3e-6, 9e-6]; % nj=2, m2 / s3, max through lateral boundary
 sicWinter = 0.9;
 sicSummer = 0.5; % for the current BG surface stress regime
 
