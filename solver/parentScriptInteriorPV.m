@@ -6,7 +6,7 @@
 %% Initialization
 % Solver loop init
 kTypes = ["constantSmall", "decaying"]; % ni=2
-bSizes = [0.3e-6, 9e-6]; % nj=2, m2 / s3, max through lateral boundary
+bSizes = [0, 0.3e-6, 3e-6, 15e-6]; % nj=2, m2 / s3, max through lateral boundary
 sicWinter = 0.9;
 sicSummer = 0.5; % for the current BG surface stress regime
 
@@ -80,7 +80,7 @@ end
 cbar = colorbar;
 cbar.Layout.Tile = "east";
 set(cbar,"YTick",[-0.4,-0.2,0.0,0.2,0.4])
-cbar.Title.String = "  m^{-1}s^{-1}10^{-10}"; % Label includes scaling factor
+cbar.Title.String = "  m^{-1}s^{-1}10^{-9}"; % Label includes scaling factor
 
 % parent figure attributes
 fig.TileSpacing = "compact";
@@ -94,24 +94,44 @@ ylabel(fig,"Depth (m)", ...
 
 ax1 = nexttile(1);
 set(ax1,"xTickLabels",[])
-title("Constant K, No boundary flux", ...
-  "FontWeight","normal")
+ylabel(ax1,"Constant\it K")
+title("$\tilde{B}_0 = 0.0 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
 
 ax2 = nexttile(2);
 set(ax2,"xTickLabels",[])
 set(ax2,"yTickLabels",[])
-title("Constant K, Strong boundary flux", ...
-  "FontWeight","normal")
+title("$\tilde{B}_0 = 0.3 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
 
 ax3 = nexttile(3);
-title("Decaying K, No boundary flux", ...
-  "FontWeight","normal")
+set(ax3,"xTickLabels",[])
+set(ax3,"yTickLabels",[])
+title("$\tilde{B}_0 = 3 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
+
 
 ax4 = nexttile(4);
+set(ax4,"xTickLabels",[])
 set(ax4,"yTickLabels",[])
-title("Decaying K, Strong boundary flux", ...
-  "FontWeight","normal")
+title("$\tilde{B}_0 = 15 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
 
-projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-exportgraphics(fig,projLoc+"plots/qgpvSectionsPrelm.pdf",ContentType="image")
-% exportgraphics(fig,projLoc+"plots/proofOfConceptVector.pdf",ContentType="vector")
+ax5 = nexttile(5);
+ylabel(ax5,"Decaying\it K");
+
+ax6 = nexttile(6);
+set(ax6,"yTickLabels",[])
+
+ax7 = nexttile(7);
+set(ax7,"yTickLabels",[])
+
+ax8 = nexttile(8);
+set(ax8,"yTickLabels",[])
+
+
+% Two file paths for my two systems
+% projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+projLoc = "/Users/hmaso/Documents/2D-TEM-BG/";
+exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="image")
+% exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="vector")
