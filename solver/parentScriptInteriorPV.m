@@ -94,7 +94,7 @@ ylabel(fig,"Depth (m)", ...
 
 ax1 = nexttile(1);
 set(ax1,"xTickLabels",[])
-ylabel(ax1,"Constant\it K")
+ylabel(ax1,"Constant\it k")
 title("$\tilde{B}_0 = 0.0 \times 10^{-6}$", ...
   "FontWeight","normal","Interpreter","latex")
 
@@ -118,7 +118,7 @@ title("$\tilde{B}_0 = 15 \times 10^{-6}$", ...
   "FontWeight","normal","Interpreter","latex")
 
 ax5 = nexttile(5);
-ylabel(ax5,"Decaying\it K");
+ylabel(ax5,"Decaying\it k");
 
 ax6 = nexttile(6);
 set(ax6,"yTickLabels",[])
