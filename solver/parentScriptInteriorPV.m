@@ -180,3 +180,18 @@ grid on
 
 exportgraphics(fig,projLoc+"plots/qgpvBoundaryConditions.pdf",ContentType="image")
 
+%% Figure residual flow at outer boundary
+% calculate
+uGrid = zBoundary(1:end-1)+diff(zBoundary)/2;
+uRes = diff(boundaryPsiRes)./diff(zBoundary);
+% plot
+fig = figure(5);
+plot(uRes,uGrid,LineWidth=2);
+title("Residual flow through outer boundary")
+xlabel("m s^{-1}")
+ylim([-300 0])
+xlim([-0.5e-2 0.5e-2])
+grid on
+% save
+exportgraphics(fig,projLoc+"plots/qgpvBoundaryResVel.pdf",ContentType="image")
+
