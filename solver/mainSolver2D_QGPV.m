@@ -13,10 +13,10 @@ minRadius = 3e5; % meters Interior PV parent setting
 % minDepth = 0; % FWC parent setting
 % maxDepth = -100; % FWC parent setting
 minDepth = 0; % Interior PV parent setting
-maxDepth = -200; % Interior PV parent setting
+maxDepth = -300; % Interior PV parent setting
 
 % integration
-numIsopycnals = 11; % PV parent setting
+numIsopycnals = 16; % PV parent setting
 % numIsopycnals = 11; % FWC parent setting
 dr = 100.0; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);

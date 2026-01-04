@@ -19,6 +19,7 @@ set(0,"defaultTextFontName","Dejavu Serif")
 set(0,"defaultAxesFontSize",16)
 set(0,"defaultTextFontSize",16)
 
+figure(1)
 fig = tiledlayout(ni,nj);
 
 %% Main loop
@@ -66,7 +67,7 @@ for i = 1:ni
 
     % Format plot
     grid on
-    ylim([-300 0])
+    ylim([-400 0])
     xlim([300 600])
     cax.LineWidth = 1;
     cax.GridLineWidth = 1.5;
@@ -75,7 +76,7 @@ for i = 1:ni
   end
 end
 
-%% Finalize figure
+%% Finalize section figure
 % colorbar
 cbar = colorbar;
 cbar.Layout.Tile = "east";
@@ -129,9 +130,53 @@ set(ax7,"yTickLabels",[])
 ax8 = nexttile(8);
 set(ax8,"yTickLabels",[])
 
-
 % Two file paths for my two systems
 % projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 projLoc = "/Users/hmaso/Documents/2D-TEM-BG/";
 exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="image")
 % exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="vector")
+
+%% Figure boundary conditions
+figure(4)
+fig = tiledlayout("horizontal");
+fig.TileSpacing = "compact";
+fig.Padding = "loose";
+
+% % plot surface stress
+% nexttile
+% plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
+%   LineWidth=2);
+% title("Wind stress")
+% ylabel("Stress (N m^{-2})")
+% xlabel("Across gyre distance (m)")
+% grid on
+
+% plot boundary buoyancy flux
+nexttile
+plot(wallBFlux,zBoundary,LineWidth=2)
+title("Buoyancy flux")
+ylabel("Depth (m)")
+xlabel("m^2 s^{-3}")
+ylim([-300 0])
+grid on
+
+% plot boundary n2
+nexttile
+plot(wallN2,zBoundary,LineWidth=2)
+title("Stratification")
+xlabel("s^{-2}")
+ylim([-300 0])
+xlim([0 2.5e-4])
+grid on
+
+% plot boundary psiRes
+nexttile
+plot(boundaryPsiRes,zBoundary,LineWidth=2)
+title("Residual streamfunction")
+xlabel("m^2 s^{-1}")
+ylim([-300 0])
+xlim([-0.13 0.13])
+grid on
+
+exportgraphics(fig,projLoc+"plots/qgpvBoundaryConditions.pdf",ContentType="image")
+

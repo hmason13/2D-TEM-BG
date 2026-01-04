@@ -75,7 +75,7 @@ for i = 1:ni
   end
 end
 
-%% Finalize figure
+%% Finalize section figure
 % colorbar
 cbar = colorbar;
 cbar.Layout.Tile = "east";
@@ -94,7 +94,7 @@ ylabel(fig,"Depth (m)", ...
 
 ax1 = nexttile(1);
 set(ax1,"xTickLabels",[])
-ylabel(ax1,"Constant\it K")
+ylabel(ax1,"Constant\it k")
 title("$\tilde{B}_0 = 0.0 \times 10^{-6}$", ...
   "FontWeight","normal","Interpreter","latex")
 
@@ -114,11 +114,11 @@ title("$\tilde{B}_0 = 3 \times 10^{-6}$", ...
 ax4 = nexttile(4);
 set(ax4,"xTickLabels",[])
 set(ax4,"yTickLabels",[])
-title("$\tilde{B}_0 = 3 \times 10^{-6}$", ...
+title("$\tilde{B}_0 = 15 \times 10^{-6}$", ...
   "FontWeight","normal","Interpreter","latex")
 
 ax5 = nexttile(5);
-ylabel(ax5,"Decaying\it K");
+ylabel(ax5,"Decaying\it k");
 
 ax6 = nexttile(6);
 set(ax6,"yTickLabels",[])
@@ -129,9 +129,51 @@ set(ax7,"yTickLabels",[])
 ax8 = nexttile(8);
 set(ax8,"yTickLabels",[])
 
-
 % Two file paths for my two systems
 % projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 projLoc = "/Users/hmaso/Documents/2D-TEM-BG/";
-exportgraphics(fig,projLoc+"plots/qgpvSectionsPrelim2.pdf",ContentType="image")
-% exportgraphics(fig,projLoc+"plots/proofOfConceptVector.pdf",ContentType="vector")
+exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="image")
+% exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="vector")
+
+%% Figure boundary conditions
+fig = tiledlayout("horizontal");
+fig.TileSpacing = "compact";
+fig.Padding = "loose";
+
+% % plot surface stress
+% nexttile
+% plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
+%   LineWidth=2);
+% title("Wind stress")
+% ylabel("Stress (N m^{-2})")
+% xlabel("Across gyre distance (m)")
+% grid on
+
+% plot boundary buoyancy flux
+nexttile
+plot(wallBFlux,zBoundary,LineWidth=2)
+title("Buoyancy flux")
+ylabel("Depth (m)")
+xlabel("m^2 s^{-3}")
+ylim([-300 0])
+grid on
+
+% plot boundary n2
+nexttile
+plot(wallN2,zBoundary,LineWidth=2)
+title("Stratification")
+xlabel("s^{-2}")
+ylim([-300 0])
+xlim()
+grid on
+
+% plot boundary psiRes
+nexttile
+plot(boundaryPsiRes,zBoundary,LineWidth=2)
+title("Residual streamfunction")
+xlabel("m^2 s^{-1}")
+ylim([-300 0])
+grid on
+
+exportgraphics(fig,projLoc+"plots/qgpvBoundaryConditions.pdf",ContentType="image")
+

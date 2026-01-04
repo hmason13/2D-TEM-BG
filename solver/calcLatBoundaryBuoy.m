@@ -14,6 +14,7 @@ rhoProfile = rhoProfile * rhoDelta / exp(2000/zC);
 rhoProfile = rhoProfile + rhoSurf;
 bProfile = (rhoProfile-rhoSurf) * -9.81 / rhoSurf;
 
+% Analytic derivative for colocated grid
 dRhodZProfile = -exp((zGrid+2000)/zC) * rhoDelta / exp(2000/zC) / zC;
 N2Profile = dRhodZProfile * -9.81 / rhoSurf;
 
