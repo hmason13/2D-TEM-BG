@@ -133,8 +133,8 @@ set(ax8,"yTickLabels",[])
 % Two file paths for my two systems
 % projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 projLoc = "/Users/hmaso/Documents/2D-TEM-BG/";
-exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="image")
-% exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet.pdf",ContentType="vector")
+exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet"+string(slopeExponent)+".pdf",ContentType="image")
+% exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet"+string(slopeExponent)+".pdf",ContentType="vector")
 
 %% Figure boundary conditions
 figure(4)
@@ -178,7 +178,7 @@ ylim([-300 0])
 xlim([-0.13 0.13])
 grid on
 
-exportgraphics(fig,projLoc+"plots/qgpvBoundaryConditions.pdf",ContentType="image")
+exportgraphics(fig,projLoc+"plots/qgpvBoundaryConditions"+string(slopeExponent)+".pdf",ContentType="image")
 
 %% Figure residual flow at outer boundary
 % calculate
@@ -193,5 +193,5 @@ ylim([-300 0])
 xlim([-0.5e-2 0.5e-2])
 grid on
 % save
-exportgraphics(fig,projLoc+"plots/qgpvBoundaryResVel.pdf",ContentType="image")
+exportgraphics(fig,projLoc+"plots/qgpvBoundaryResVel"+string(slopeExponent)+".pdf",ContentType="image")
 
