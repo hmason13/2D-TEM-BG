@@ -18,7 +18,7 @@ if slopeExponent == 0
   kRefConstant = 4000; % coefficient for constant summertime profile
   kRefConstantSmall = 500; % coefficient for small constant value
 elseif slopeExponent == 1
-  fac = 1e3;
+  fac = 4e3;
   decayScale = 200;
   kMin = 100*fac;
   kRefDecay = 500*fac;
@@ -27,6 +27,9 @@ elseif slopeExponent == 1
 end
 
 kappaNumericalFloor = 0.1; % m2 / s, prevents dividing by zero
+
+slopeExponent = 0; % bugfix line that is potentially confusing..
+% moving the dependence on this parameter to mainSolver2d...
 
 %% Calculate
 

@@ -37,6 +37,7 @@ for i = 1:ni
     slopeDifference = isopycnalSlopes(1:end-1,:)-isopycnalSlopes(2:end,:);
     heightDifference = isopycnalCoords(1:end-1,:,2)-isopycnalCoords(2:end,:,2);
     qgpv = -f0*slopeDifference./heightDifference;
+    qgpv = real(qgpv);
 
     % Initialize plot
     cax = nexttile;
