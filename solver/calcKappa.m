@@ -18,7 +18,7 @@ if slopeExponent == 0
   kRefConstant = 4000; % coefficient for constant summertime profile
   kRefConstantSmall = 500; % coefficient for small constant value
 elseif slopeExponent == 1
-  fac = 4e3;
+  fac = 3e3;
   decayScale = 200;
   kMin = 100*fac;
   kRefDecay = 500*fac;
