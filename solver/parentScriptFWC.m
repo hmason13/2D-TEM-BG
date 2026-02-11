@@ -172,11 +172,11 @@ exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
 % Save figure with a figure title
 fig2.Title = "Freshwater Volume:    \kappa = "+diffusivityType;
 if diffusivityType == "sicDependentShifted"
-  fig2.Title = "Freshwater Volume, ice-modulated eddies";
+  fig2.Title = "Freshwater Volume, ice-modulated K";
 elseif diffusivityType == "constantSmall"
-  fig2.Title = "Freshwater Volume, constant eddies";
+  fig2.Title = "Freshwater Volume, constant K";
 elseif diffusivityType == "decaying"
-  fig2.Title = "Freshwater Volume, decaying eddies";
+  fig2.Title = "Freshwater Volume, decaying K";
 end
 saveTitle = "plots/fwcHeatmap"+diffusivityType+"wTitle.pdf";
 exportgraphics(figure(2),projLoc+saveTitle,ContentType="image")
