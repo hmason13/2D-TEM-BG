@@ -13,10 +13,10 @@ minRadius = 3e5; % meters Interior PV parent setting
 % minDepth = 0; % FWC parent setting
 % maxDepth = -100; % FWC parent setting
 minDepth = 0; % Interior PV parent setting
-maxDepth = -200; % Interior PV parent setting
+maxDepth = -300; % Interior PV parent setting
 
 % integration
-numIsopycnals = 11; % PV parent setting
+numIsopycnals = 16; % PV parent setting
 % numIsopycnals = 11; % FWC parent setting
 dr = 100.0; % meters; r component of integration step size
 nSteps = round((maxRadius-minRadius)/dr,0);
@@ -27,7 +27,7 @@ rho0 = 1025; % kg / m3
 
 % diffusivity
 % diffusivityType; either "decaying" or "constant", Parent parameter
-slopeExponent = 0; % 0 gives gm, 1 gives visbeck, etc.
+slopeExponent = 1; % 0 gives gm, 1 gives visbeck, etc.
 % **surface coefficent = kRef+kMin
 % change values other values inside calcKappa.m
 
@@ -45,6 +45,7 @@ boundaryPsiRes = calcLatBoundaryPsiRes(zBoundary,wallN2,wallBFlux);
 %% Initialize solution variables
 isopycnalCoords = zeros(numIsopycnals,nSteps+1,2);
 isopycnalSlopes = zeros(numIsopycnals,nSteps+1);
+% isopycnalSlopes = zeros(numIsopycnals,nSteps+1)+0.2e-3; % for slopeExponent=1 maybe?
 isopycnalCoords(:,1,2) = zBoundary; % defines initial z coord
 isopycnalCoords(:,1,1) = maxRadius; % defines initial r coord
 
@@ -71,6 +72,7 @@ for rStep = 1:nSteps
 
   % calculate new slope
   slopes = ((tau./f0./rho0) + boundaryPsiRes) ./ kappa;
+  slopes = abs(slopes).^(1/(1+slopeExponent));
   isopycnalSlopes(:,rStep+1) = slopes;
 
   % calculate new coords

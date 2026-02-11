@@ -6,7 +6,7 @@
 %% Initialization
 % Solver loop init
 kTypes = ["constantSmall", "decaying"]; % ni=2
-bSizes = [0.3e-6, 9e-6]; % nj=2, m2 / s3, max through lateral boundary
+bSizes = [0, 0.3e-6, 3e-6, 15e-6]; % nj=2, m2 / s3, max through lateral boundary
 sicWinter = 0.9;
 sicSummer = 0.5; % for the current BG surface stress regime
 
@@ -19,6 +19,7 @@ set(0,"defaultTextFontName","Dejavu Serif")
 set(0,"defaultAxesFontSize",16)
 set(0,"defaultTextFontSize",16)
 
+figure(1)
 fig = tiledlayout(ni,nj);
 
 %% Main loop
@@ -36,6 +37,7 @@ for i = 1:ni
     slopeDifference = isopycnalSlopes(1:end-1,:)-isopycnalSlopes(2:end,:);
     heightDifference = isopycnalCoords(1:end-1,:,2)-isopycnalCoords(2:end,:,2);
     qgpv = -f0*slopeDifference./heightDifference;
+    qgpv = real(qgpv);
 
     % Initialize plot
     cax = nexttile;
@@ -66,7 +68,7 @@ for i = 1:ni
 
     % Format plot
     grid on
-    ylim([-300 0])
+    ylim([-400 0])
     xlim([300 600])
     cax.LineWidth = 1;
     cax.GridLineWidth = 1.5;
@@ -75,12 +77,12 @@ for i = 1:ni
   end
 end
 
-%% Finalize figure
+%% Finalize section figure
 % colorbar
 cbar = colorbar;
 cbar.Layout.Tile = "east";
 set(cbar,"YTick",[-0.4,-0.2,0.0,0.2,0.4])
-cbar.Title.String = "  m^{-1}s^{-1}10^{-10}"; % Label includes scaling factor
+cbar.Title.String = "  m^{-1}s^{-1}10^{-9}"; % Label includes scaling factor
 
 % parent figure attributes
 fig.TileSpacing = "compact";
@@ -94,24 +96,103 @@ ylabel(fig,"Depth (m)", ...
 
 ax1 = nexttile(1);
 set(ax1,"xTickLabels",[])
-title("Constant K, No boundary flux", ...
-  "FontWeight","normal")
+ylabel(ax1,"Constant\it k")
+title("$\tilde{B}_0 = 0.0 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
 
 ax2 = nexttile(2);
 set(ax2,"xTickLabels",[])
 set(ax2,"yTickLabels",[])
-title("Constant K, Strong boundary flux", ...
-  "FontWeight","normal")
+title("$\tilde{B}_0 = 0.3 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
 
 ax3 = nexttile(3);
-title("Decaying K, No boundary flux", ...
-  "FontWeight","normal")
+set(ax3,"xTickLabels",[])
+set(ax3,"yTickLabels",[])
+title("$\tilde{B}_0 = 3 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
+
 
 ax4 = nexttile(4);
+set(ax4,"xTickLabels",[])
 set(ax4,"yTickLabels",[])
-title("Decaying K, Strong boundary flux", ...
-  "FontWeight","normal")
+title("$\tilde{B}_0 = 15 \times 10^{-6}$", ...
+  "FontWeight","normal","Interpreter","latex")
 
-projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-exportgraphics(fig,projLoc+"plots/qgpvSectionsPrelm.pdf",ContentType="image")
-% exportgraphics(fig,projLoc+"plots/proofOfConceptVector.pdf",ContentType="vector")
+ax5 = nexttile(5);
+ylabel(ax5,"Decaying\it k");
+
+ax6 = nexttile(6);
+set(ax6,"yTickLabels",[])
+
+ax7 = nexttile(7);
+set(ax7,"yTickLabels",[])
+
+ax8 = nexttile(8);
+set(ax8,"yTickLabels",[])
+
+% Two file paths for my two systems
+% projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+projLoc = "/Users/hmaso/Documents/2D-TEM-BG/";
+exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet"+string(slopeExponent)+".pdf",ContentType="image")
+% exportgraphics(fig,projLoc+"plots/qgpvSectionsFirstSet"+string(slopeExponent)+".pdf",ContentType="vector")
+
+%% Figure boundary conditions
+figure(4)
+fig = tiledlayout("horizontal");
+fig.TileSpacing = "compact";
+fig.Padding = "loose";
+
+% % plot surface stress
+% nexttile
+% plot(rVals,calcSurfaceStress(isopycnalCoords(1,:,1),maxRadius,minRadius), ...
+%   LineWidth=2);
+% title("Wind stress")
+% ylabel("Stress (N m^{-2})")
+% xlabel("Across gyre distance (m)")
+% grid on
+
+% plot boundary buoyancy flux
+nexttile
+plot(wallBFlux,zBoundary,LineWidth=2)
+title("Buoyancy flux")
+ylabel("Depth (m)")
+xlabel("m^2 s^{-3}")
+ylim([-300 0])
+grid on
+
+% plot boundary n2
+nexttile
+plot(wallN2,zBoundary,LineWidth=2)
+title("Stratification")
+xlabel("s^{-2}")
+ylim([-300 0])
+xlim([0 2.5e-4])
+grid on
+
+% plot boundary psiRes
+nexttile
+plot(boundaryPsiRes,zBoundary,LineWidth=2)
+title("Residual streamfunction")
+xlabel("m^2 s^{-1}")
+ylim([-300 0])
+xlim([-0.13 0.13])
+grid on
+
+exportgraphics(fig,projLoc+"plots/qgpvBoundaryConditions"+string(slopeExponent)+".pdf",ContentType="image")
+
+%% Figure residual flow at outer boundary
+% calculate
+uGrid = zBoundary(1:end-1)+diff(zBoundary)/2;
+uRes = diff(boundaryPsiRes)./diff(zBoundary);
+% plot
+fig = figure(5);
+plot(uRes,uGrid,LineWidth=2);
+title("Residual flow through outer boundary")
+xlabel("m s^{-1}")
+ylim([-300 0])
+xlim([-0.5e-2 0.5e-2])
+grid on
+% save
+exportgraphics(fig,projLoc+"plots/qgpvBoundaryResVel"+string(slopeExponent)+".pdf",ContentType="image")
+
