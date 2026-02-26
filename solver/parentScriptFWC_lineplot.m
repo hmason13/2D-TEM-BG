@@ -22,8 +22,9 @@ set(0,"defaultTextFontName","Dejavu Serif")
 set(0,"defaultAxesFontSize",16)
 set(0,"defaultTextFontSize",16)
 
-% figure(1);
-% fig = tiledlayout(ni,nj);
+% prep density section data storage
+targetSIC = [0.6,0.9];
+projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 
 %% Main loop
 for i = 1:ni
@@ -69,12 +70,27 @@ for i = 1:ni
       fwcGrid(3,i,j) = nan; % nan out unphysical parameter space
       fwcGrid(4,i,j) = nan;
     end
+
+    %% Save density section data
+    % check if realization is target
+    if (ismember(sicSummer,targetSIC) && ...
+        ismember(sicWinter,targetSIC) && ...
+        sicSummer == sicWinter)
+      
+      % save the data
+      cwString = string(sicWinter);
+      csString = string(sicSummer);
+      saveTitle = "data/isoCoordsData-"+diffusivityType+cwString+csString+".mat";
+      save(projLoc+saveTitle, "isopycnalCoords");
+
+
+    end
+
   end
 end
 
 % Save data for line plot
 % Prepare to save the fwcGrid data
-projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 saveTitle = "data/fwcGridData-"+diffusivityType+".mat";
 save(projLoc + saveTitle, 'fwcGrid');
 
