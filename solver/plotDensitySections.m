@@ -13,6 +13,7 @@ set(0,"defaultTextFontSize",16)
 numIsopycnals = 11;
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 kTypes2 = ["constantSmall","decaying","sicDependentShifted"];
+tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
 
 %% Loop over tiles
 % loop over each tile
@@ -32,7 +33,7 @@ for i = 1:3
     rVals = isoCoords1(n,:,1);
     rValsKM = rVals ./ 1000;
     zVals = isoCoords1(n,:,2);
-    plot(rValsKM,zVals,Color="blue",LineWidth=2.0);
+    lowsicLine = plot(rValsKM,zVals,Color="blue",LineWidth=2.0);
   end
 
   % plot high sic contours
@@ -40,19 +41,22 @@ for i = 1:3
     rVals = isoCoords2(n,:,1);
     rValsKM = rVals ./ 1000;
     zVals = isoCoords2(n,:,2);
-    plot(rValsKM,zVals,Color="black",LineWidth=2.0);
+    highsicLine = plot(rValsKM,zVals,Color="black",LineWidth=2.0);
   end
 
-  % format sections
-  grid off
+  % format tiles
+  grid on
   ylim([-200,0])
   xlim([0 600])
   cax.LineWidth = 1.5;
-  cax.GridLineWidth = 1.5;
+  cax.GridLineWidth = 0.5;
   if i ~= 1
     % tick label
     set(cax,"yTickLabel",[]);
   end
+
+  % tile title
+  title(cax,tileTitles(i));
 
   % end of loop
   hold off
@@ -72,6 +76,10 @@ xlabel(demoSectionFig,"Across gyre distance (km)", ...
 ylabel(demoSectionFig,"Depth (m)", ...
   "FontSize",20, ...
   "FontName","Dejavu Serif");
+
+ % legend
+ legend([highsicLine,lowsicLine], {"c_w=c_s=0.9","c_w=c_s=0.6"}, ...
+   "Location","south")
 
 % save fig
 saveTitle = "plots/unifiedDensitySections.pdf";
