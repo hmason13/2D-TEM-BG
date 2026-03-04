@@ -19,8 +19,8 @@ fwcGrid = zeros(4,length(iceConcentrations),length(iceConcentrations));
 % Figure init
 set(0,"defaultAxesFontName","STIX Two Text")
 set(0,"defaultTextFontName","STIX Two Text")
-set(0,"defaultAxesFontSize",16)
-set(0,"defaultTextFontSize",16)
+set(0,"defaultAxesFontSize",20)
+set(0,"defaultTextFontSize",20)
 
 % prep density section data storage
 targetSIC = [0.6,0.9];

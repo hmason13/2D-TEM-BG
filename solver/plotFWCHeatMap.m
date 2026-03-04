@@ -1,6 +1,7 @@
 %% Make and finalize fwc heatmap plot
 
 %% Initialize figure
+figure(4);
 heatmapFigure = tiledlayout(1,3);
 clf(heatmapFigure);
 
@@ -81,6 +82,7 @@ cbar = colorbar;
 cbar.Layout.Tile = "east";
 cbar.Label.String = "Freshwater Content (km^3)";
 cbar.Label.FontSize = 20;
+cbar.Label.FontName = "STIX Two Text";
 
 heatmapFigure.TileSpacing = "compact";
 

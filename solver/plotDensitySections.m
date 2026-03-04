@@ -2,12 +2,13 @@
 
 %% Initialization
 % initialize figure
+figure(5);
 demoSectionFig = tiledlayout(1,3);
 clf(demoSectionFig);
-set(0,"defaultAxesFontName","Dejavu Serif")
-set(0,"defaultTextFontName","Dejavu Serif")
-set(0,"defaultAxesFontSize",16)
-set(0,"defaultTextFontSize",16)
+set(0,"defaultAxesFontName","STIX Two Text")
+set(0,"defaultTextFontName","STIX Two Text")
+set(0,"defaultAxesFontSize",20)
+set(0,"defaultTextFontSize",20)
 
 % initialize other relevant values
 numIsopycnals = 11;
@@ -72,10 +73,10 @@ demoSectionFig.TileSpacing = "compact";
 % axis label
 xlabel(demoSectionFig,"Across gyre distance (km)", ...
   "FontSize",20, ...
-  "FontName","Dejavu Serif");
+  "FontName","STIX Two Text");
 ylabel(demoSectionFig,"Depth (m)", ...
   "FontSize",20, ...
-  "FontName","Dejavu Serif");
+  "FontName","STIX Two Text");
 
  % legend
  legend([highsicLine,lowsicLine], {"c_w=c_s=0.9","c_w=c_s=0.6"}, ...

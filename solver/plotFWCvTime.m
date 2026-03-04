@@ -33,8 +33,8 @@ for year = 1:1:81
 end
 
 % Make plot
-figure(4);
-clf(4);
+figure(3);
+clf(3);
 hold on
 
 % Left axis
