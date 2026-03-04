@@ -17,8 +17,8 @@ nj = length(iceConcentrations);
 fwcGrid = zeros(4,length(iceConcentrations),length(iceConcentrations));
 
 % Figure init
-set(0,"defaultAxesFontName","Dejavu Serif")
-set(0,"defaultTextFontName","Dejavu Serif")
+set(0,"defaultAxesFontName","STIX Two Text")
+set(0,"defaultTextFontName","STIX Two Text")
 set(0,"defaultAxesFontSize",16)
 set(0,"defaultTextFontSize",16)
 
@@ -33,7 +33,7 @@ for i = 1:ni
     % prep solver
     sicSummer = iceConcentrations(i);
     sicWinter  = iceConcentrations(j);
-    diffusivityType = "decaying"; % diffusivity type
+    diffusivityType = "sicDependentShifted"; % diffusivity type
     bFluxMaximum = bSizes(1); % zero boundary buoyancy flux
 
     % run solver

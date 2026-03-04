@@ -14,10 +14,10 @@ tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
 indices = 61:5:101;
 
 % format parent figure
-set(0,"defaultAxesFontName","Dejavu Serif")
-set(0,"defaultTextFontName","Dejavu Serif")
-set(0,"defaultAxesFontSize",16)
-set(0,"defaultTextFontSize",16)
+set(0,"defaultAxesFontName","STIX Two Text")
+set(0,"defaultTextFontName","STIX Two Text")
+set(0,"defaultAxesFontSize",20)
+set(0,"defaultTextFontSize",20)
 
 
 %% Loop over tiles
@@ -80,16 +80,16 @@ end
 cbar = colorbar;
 cbar.Layout.Tile = "east";
 cbar.Label.String = "Freshwater Content (km^3)";
-cbar.Label.FontSize = 16;
+cbar.Label.FontSize = 20;
 
 heatmapFigure.TileSpacing = "compact";
 
 xlabel(heatmapFigure,"Summer SIC", ...
   "FontSize", 20, ...
-  "FontName", "Dejavu Serif");
+  "FontName", "STIX Two Text");
 ylabel(heatmapFigure,"Winter SIC", ...
   "FontSize", 20, ...
-  "FontName", "Dejavu Serif");
+  "FontName", "STIX Two Text");
 
 %% Save figure
 saveTitle = "plots/unifiedHeatmapsFWC.pdf";
