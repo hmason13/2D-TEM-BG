@@ -74,5 +74,5 @@ hold off
 % Save figure
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 saveTitle = "plots/fwcVsTime.pdf";
-exportgraphics(figure(4),projLoc+saveTitle,ContentType="image")
+exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
 

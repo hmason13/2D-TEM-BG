@@ -2,7 +2,6 @@
 
 %% Initialization
 % initialize figure
-figure(5);
 demoSectionFig = tiledlayout(1,3);
 clf(demoSectionFig);
 set(0,"defaultAxesFontName","STIX Two Text")

@@ -1,7 +1,6 @@
 %% Make and finalize fwc heatmap plot
 
 %% Initialize figure
-figure(4);
 heatmapFigure = tiledlayout(1,3);
 clf(heatmapFigure);
 
