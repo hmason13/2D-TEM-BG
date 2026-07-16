@@ -90,6 +90,6 @@ ylabel(demoSectionFig,"Depth (m)", ...
 % exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
 
 % for testingbranch
-saveTitle = "plots/unifiedDensitySectionstestingbranch.pdf";
+saveTitle = "plots/unifiedDensitySectionstestingbranch-100depthscale.pdf";
 exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
 

@@ -30,7 +30,7 @@ for i = 1:3
   
   % load data
   diffType = kTypes2(i);
-  fwcGrid = load(projLoc+"data/fwcGridData-"+diffType+".mat").fwcGrid;
+  fwcGrid = load(projLoc+"data/fwcGridData-100depthscale"+diffType+".mat").fwcGrid;
   
   % make heatmap plot
   % fwcGrid(3 for calc, fwcGrid(4 for deep calc
@@ -101,5 +101,5 @@ ylabel(heatmapFigure,"Winter SIC", ...
 % exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
 
 % for testingbranch
-saveTitle = "plots/unifiedHeatmapsFWCtestingbranch.pdf";
+saveTitle = "plots/unifiedHeatmapsFWCtestingbranch-100depthscale.pdf";
 exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
