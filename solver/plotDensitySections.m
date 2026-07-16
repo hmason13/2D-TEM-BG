@@ -12,8 +12,12 @@ set(0,"defaultTextFontSize",20)
 % initialize other relevant values
 numIsopycnals = 11;
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-kTypes2 = ["constantSmall","decaying","sicDependentShifted"];
-tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
+% kTypes2 = ["constantSmall","decaying","sicDependentShifted"];
+% tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
+
+% for testingbranch
+kTypes2 = ["sicDependentShiftedwExponential","decaying","sicDependentShifted"];
+tileTitles = ["K_{ice-aware-2}","K_{decay}","K_{ice-aware}"];
 
 %% Loop over tiles
 % loop over each tile
@@ -82,5 +86,10 @@ ylabel(demoSectionFig,"Depth (m)", ...
    "Location","south")
 
 % save fig
-saveTitle = "plots/unifiedDensitySections.pdf";
+% saveTitle = "plots/unifiedDensitySections.pdf";
+% exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
+
+% for testingbranch
+saveTitle = "plots/unifiedDensitySectionstestingbranch.pdf";
 exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
+
