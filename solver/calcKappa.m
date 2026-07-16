@@ -55,9 +55,24 @@ elseif type == "sicDependent"
     kappa = kappaMotileIce * 1;
   end
 elseif type == "sicDependentShifted"
-  % sic dependent diffusivity, transition begins at 90% concentration
+  % sic dependent diffusivity, transition begins at 85% concentration
   kappaStaticIce = (kRefDecay * exp(zPos/decayScale)) + kMin;
   kappaMotileIce = kRefConstant;
+  icStart = 0.85;
+  icEnd = 0.65;
+  icRange = icStart-icEnd;
+  if cw >= icStart
+    kappa = kappaStaticIce;
+  elseif cw >= icEnd
+    kappa = kappaMotileIce*((icStart-cw)/icRange) ...
+            + kappaStaticIce*((cw-icEnd)/icRange);
+  else
+    kappa = kappaMotileIce * 1;
+  end
+elseif type == "sicDependentShiftedwExponential"
+   % sic dependent diffusivity, decaying profile for both regimes
+  kappaStaticIce = (kRefDecay * exp(zPos/decayScale)) + kMin;
+  kappaMotileIce = ((kRefConstant-kMin) * exp(zPos/decayScale)) + kMin;
   icStart = 0.85;
   icEnd = 0.65;
   icRange = icStart-icEnd;
