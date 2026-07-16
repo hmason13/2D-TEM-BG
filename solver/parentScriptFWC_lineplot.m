@@ -91,7 +91,8 @@ end
 
 % Save data for line plot
 % Prepare to save the fwcGrid data
-saveTitle = "data/fwcGridData-"+diffusivityType+".mat";
+% saveTitle = "data/fwcGridData-"+diffusivityType+".mat";
+saveTitle = "data/fwcGridData-100depthscale"+diffusivityType+".mat";
 save(projLoc + saveTitle, 'fwcGrid');
 
 

@@ -26,6 +26,8 @@ elseif slopeExponent == 1
   kRefConstantSmall = 500*fac;
 end
 
+decayScale = 100; % for testingBranch
+
 kappaNumericalFloor = 0.1; % m2 / s, prevents dividing by zero
 
 slopeExponent = 0; % bugfix line that is potentially confusing..
