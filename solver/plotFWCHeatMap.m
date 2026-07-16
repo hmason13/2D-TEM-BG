@@ -7,8 +7,12 @@ clf(heatmapFigure);
 % initialize other relevant values
 numIsopycnals = 11;
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-kTypes2 = ["constantSmall","decaying","sicDependentShifted"];
-tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
+% kTypes2 = ["constantSmall","decaying","sicDependentShifted"];
+% tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
+
+% options for testingbranch
+kTypes2 = ["sicDependentShiftedwExponential", "decaying", "sicDependentShifted"];
+tileTitles = ["K_{ice-aware-2}","K_{decay}","K_{ice-aware}"];
 
 % sic values desired for heatmap
 indices = 61:5:101;
@@ -93,5 +97,9 @@ ylabel(heatmapFigure,"Winter SIC", ...
   "FontName", "STIX Two Text");
 
 %% Save figure
-saveTitle = "plots/unifiedHeatmapsFWC.pdf";
+% saveTitle = "plots/unifiedHeatmapsFWC.pdf";
+% exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
+
+% for testingbranch
+saveTitle = "plots/unifiedHeatmapsFWCtestingbranch.pdf";
 exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
