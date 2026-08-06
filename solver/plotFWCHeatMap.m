@@ -1,14 +1,14 @@
 %% Make and finalize fwc heatmap plot
 
 %% Initialize figure
-heatmapFigure = tiledlayout(1,3);
+heatmapFigure = tiledlayout(1,2);
 clf(heatmapFigure);
 
 % initialize other relevant values
 numIsopycnals = 11;
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-kTypes2 = ["constantSmall","decaying","sicDependentShifted"];
-tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
+kTypes2 = ["decaying","sicDependentShiftedDecaying"];
+tileTitles = ["K_{decay}","K_{ice-aware}"];
 
 % sic values desired for heatmap
 indices = 61:5:101;
@@ -21,7 +21,7 @@ set(0,"defaultTextFontSize",20)
 
 
 %% Loop over tiles
-for i = 1:3
+for i = 1:2
   cax = nexttile;
   
   % load data
@@ -93,5 +93,5 @@ ylabel(heatmapFigure,"Winter SIC", ...
   "FontName", "STIX Two Text");
 
 %% Save figure
-saveTitle = "plots/unifiedHeatmapsFWC.pdf";
+saveTitle = "finalFigs/unifiedHeatmapsFWCAugust6.pdf";
 exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
