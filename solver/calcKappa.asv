@@ -14,11 +14,11 @@ function kappa = calcKappa(rPos,zPos,localIsopSlope,type,slopeExponent,cw)
 if slopeExponent == 0
   decayScale = 200; % m, parameter inside exponential
   kMin = 100; % gives deep water value for decaying wintertime profile
-  kRefDecay = 500; % coefficient for decaying wintertime profile
-  kRefConstant = 4000; % coefficient for constant summertime profile
+  kRefDecay = 400; % coefficient for decaying wintertime profile
+  kRefConstant = 3900; % coefficient for constant summertime profile
   kRefConstantSmall = 500; % coefficient for small constant value
 elseif slopeExponent == 1
-  fac = 1e3;
+  fac = 3e3;
   decayScale = 200;
   kMin = 100*fac;
   kRefDecay = 500*fac;
@@ -28,13 +28,14 @@ end
 
 kappaNumericalFloor = 0.1; % m2 / s, prevents dividing by zero
 
-slopeExponent = 0; % bugfix line that i
+slopeExponent = 0; % bugfix line that is potentially confusing..
+% moving the dependence on this parameter to mainSolver2d...
 
 %% Calculate
 
 if type == "constantLarge"
   % Constant diffusivity
-  k = kRefConstant; % select the relevant constant
+  k = kRefConstant+kMin; % select the relevant constant
   kappa = k * (localIsopSlope).^slopeExponent;
 elseif type == "constantSmall"
   % Smaller constant diffusivity
@@ -47,16 +48,16 @@ elseif type == "decaying"
 elseif type == "sicDependent"
   % sic dependent diffusivity
   kappaStaticIce = (kRefDecay * exp(zPos/decayScale)) + kMin;
-  kappaMotileIce = kRefConstant;
+  kappaMotileIce = kRefConstant + kMin;
   if cw >= 0.7
     kappa = kappaMotileIce*((1-cw)/0.3) + kappaStaticIce*((cw-0.7)/0.3);
   else
     kappa = kappaMotileIce * 1;
   end
 elseif type == "sicDependentShifted"
-  % sic dependent diffusivity, transition begins at 90% concentration
+  % sic dependent diffusivity, transition begins at 85% concentration
   kappaStaticIce = (kRefDecay * exp(zPos/decayScale)) + kMin;
-  kappaMotileIce = kRefConstant;
+  kappaMotileIce = kRefConstant + kMin;
   icStart = 0.85;
   icEnd = 0.65;
   icRange = icStart-icEnd;
@@ -68,6 +69,20 @@ elseif type == "sicDependentShifted"
   else
     kappa = kappaMotileIce * 1;
   end
+end
+elseif type == "sicDependentShiftedDecaying"
+  kappaStaticIce = (kRefDecay * exp(zPos/decayScale)) + kMin;
+  kappaMotileIce = (kRefConstant * exp(zPos/decayScale)) + kMin;
+  icStart = 0.85;
+  icEnd = 0.65;
+  icRange = icStart-icEnd;
+  if cw >= icStart
+    kappa = kappaStaticIce;
+  elseif cw >= icEnd
+    kappa = kappaMotileIce*((icStart-cw)/icRange) ...
+            + kappaStaticIce*((cw-icEnd)/icRange);
+  else
+    kappa = kappaMotileIce * 1;
 end
 
 % Apply floor
