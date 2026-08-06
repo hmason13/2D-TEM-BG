@@ -6,7 +6,7 @@
 %% Initialization
 % Solver loop init
 kTypes = ["constantLarge", "constantSmall", ...
-  "decaying", "sicDependent", "sicDependentShifted"];
+  "decaying", "sicDependent", "sicDependentShifted", "sicDependentShiftedDecaying"];
 bSizes = [0, 6e-6]; % nj=2, m2 / s3, max through lateral boundary
 iceConcentrations = 0:0.01:1;
 
@@ -33,7 +33,7 @@ for i = 1:ni
     % prep solver
     sicSummer = iceConcentrations(i);
     sicWinter  = iceConcentrations(j);
-    diffusivityType = "sicDependentShifted"; % diffusivity type
+    diffusivityType = "sicDependentShiftedDecaying"; % diffusivity type
     bFluxMaximum = bSizes(1); % zero boundary buoyancy flux
 
     % run solver
