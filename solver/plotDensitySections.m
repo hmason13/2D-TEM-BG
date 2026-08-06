@@ -2,7 +2,7 @@
 
 %% Initialization
 % initialize figure
-demoSectionFig = tiledlayout(1,3);
+demoSectionFig = tiledlayout(1,2);
 clf(demoSectionFig);
 set(0,"defaultAxesFontName","STIX Two Text")
 set(0,"defaultTextFontName","STIX Two Text")
@@ -12,12 +12,12 @@ set(0,"defaultTextFontSize",20)
 % initialize other relevant values
 numIsopycnals = 11;
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-kTypes2 = ["constantSmall","decaying","sicDependentShifted"];
-tileTitles = ["K_{constant}","K_{decay}","K_{ice-aware}"];
+kTypes2 = ["decaying","sicDependentShiftedDecaying"];
+tileTitles = ["K_{decay}","K_{ice-aware}"];
 
 %% Loop over tiles
 % loop over each tile
-for i = 1:3
+for i = 1:2
   
   % load data
   diffType = kTypes2(i);
@@ -77,10 +77,10 @@ ylabel(demoSectionFig,"Depth (m)", ...
   "FontSize",20, ...
   "FontName","STIX Two Text");
 
- % legend
- legend([highsicLine,lowsicLine], {"c_w=c_s=0.9","c_w=c_s=0.6"}, ...
-   "Location","south")
+% legend
+legend([highsicLine,lowsicLine], {"c_w=c_s=0.9","c_w=c_s=0.6"}, ...
+  "Location","south")
 
 % save fig
-saveTitle = "plots/unifiedDensitySections.pdf";
+saveTitle = "finalFigs/unifiedDensitySectionsAugust6.pdf";
 exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
