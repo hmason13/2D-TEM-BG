@@ -16,7 +16,7 @@ summerSICbyYear(1:81) = 100:-1:20; % Eyeballed from brain
 % Load data for the three eddy diffusivity types
 fwcGridDecaying = load(projLoc+"data/fwcGridData-decaying.mat").fwcGrid;
 fwcGridConstant = load(projLoc+"data/fwcGridData-constantSmall.mat").fwcGrid;
-fwcGridCiceAware = load(projLoc+"data/fwcGridData-sicDependentShifted.mat").fwcGrid;
+fwcGridCiceAware = load(projLoc+"data/fwcGridData-sicDependentShiftedDecaying.mat").fwcGrid;
 
 % Initialize fwc data arrays
 fwcByYearDecaying = squeeze(zeros(1,81));
@@ -43,9 +43,6 @@ ax = gca;
 plot(yrsSince2000,fwcByYearDecaying,"Color",[0.4 0 0.9], ...
      "DisplayName"," Decaying diffusivity", ...
      "LineWidth",3,"LineStyle","--");
-plot(yrsSince2000,fwcByYearConstant,"Color",[0 0.4 0.9], ...
-     "DisplayName"," Constant diffusivity", ...
-     "LineWidth",3,"LineStyle","-");
 plot(yrsSince2000,fwcByYearCiceAware,"Color",[0 0 1], ...
      "DisplayName"," Sea ice aware diffusivity", ...
      "LineWidth",3,"LineStyle",":");
@@ -73,6 +70,6 @@ hold off
 
 % Save figure
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-saveTitle = "plots/fwcVsTime.pdf";
+saveTitle = "finalFigs/fwcVsTimeAugust6.pdf";
 exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
 
