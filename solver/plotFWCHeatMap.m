@@ -51,6 +51,12 @@ for i = 1:2
   title(tileTitles(i));
   colormap(cax,"sky");
 
+  % highlight the cell defining F2 section
+  hlIndexJ = 2; % row
+  hlIndexI = 3; % column
+  rectangle("Position", [hlIndexI-0.5, hlIndexJ-0.5, 1, 1], ...
+    "EdgeColor", "r", "lineWidth", 2);
+
   % colorbar limits
   cmin3 = 11; cmax3 = 60;
   cmin4 = 16.5; cmax4 = 27.5;
@@ -93,5 +99,5 @@ ylabel(heatmapFigure,"Winter SIC", ...
   "FontName", "STIX Two Text");
 
 %% Save figure
-saveTitle = "finalFigs/unifiedHeatmapsFWCAugust6.pdf";
-exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
+saveTitle = "finalFigs/unifiedHeatmapsFWCAugust31.pdf";
+% exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
