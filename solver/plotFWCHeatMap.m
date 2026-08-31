@@ -104,4 +104,4 @@ ylabel(heatmapFigure,"Winter SIC", ...
 
 %% Save figure
 saveTitle = "finalFigs/unifiedHeatmapsFWCAugust31.pdf";
-% exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
+exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");

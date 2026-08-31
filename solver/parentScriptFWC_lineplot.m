@@ -23,7 +23,8 @@ set(0,"defaultAxesFontSize",20)
 set(0,"defaultTextFontSize",20)
 
 % prep density section data storage
-targetSIC = [0.6,0.9];
+targetSummer = [0.6,0.8];
+targetWinter = [0.6,1.0];
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 
 %% Main loop
@@ -73,9 +74,8 @@ for i = 1:ni
 
     %% Save density section data
     % check if realization is target
-    if (ismember(sicSummer,targetSIC) && ...
-        ismember(sicWinter,targetSIC) && ...
-        sicSummer == sicWinter)
+    if (ismember(sicSummer,targetSummer) && ...
+        ismember(sicWinter,targetWinter) )
       
       % save the data
       cwString = string(sicWinter);

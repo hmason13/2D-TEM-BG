@@ -21,8 +21,8 @@ for i = 1:2
   
   % load data
   diffType = kTypes2(i);
-  isoCoords1 = load(projLoc+"data/isoCoordsData-"+diffType+"0.60.6.mat").isopycnalCoords;
-  isoCoords2 = load(projLoc+"data/isoCoordsData-"+diffType+"0.90.9.mat").isopycnalCoords;
+  isoCoords1 = load(projLoc+"data/isoCoordsData-"+diffType+"1.00.8.mat").isopycnalCoords;
+  isoCoords2 = load(projLoc+"data/isoCoordsData-"+diffType+"0.60.6.mat").isopycnalCoords;
 
   % prep tile
   cax = nexttile;
@@ -78,9 +78,9 @@ ylabel(demoSectionFig,"Depth (m)", ...
   "FontName","STIX Two Text");
 
 % legend
-legend([highsicLine,lowsicLine], {"c_w=c_s=0.9","c_w=c_s=0.6"}, ...
+legend([highsicLine,lowsicLine], {"Current conditions","Future conditions"}, ...
   "Location","south")
 
 % save fig
-saveTitle = "finalFigs/unifiedDensitySectionsAugust6.pdf";
-exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
+saveTitle = "finalFigs/unifiedDensitySectionsAugust31.pdf";
+% exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
