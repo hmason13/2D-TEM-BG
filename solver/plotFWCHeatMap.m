@@ -51,6 +51,10 @@ for i = 1:2
   title(tileTitles(i));
   colormap(cax,"sky");
 
+  % flip axis
+  cax.XDir = "reverse";
+  cax.YDir = "reverse";
+
   % highlight the cell defining F2 section
   hlIndexJ = 2; % row
   hlIndexI = 3; % column
