@@ -34,7 +34,7 @@ for i = 1:ni
     % prep solver
     sicSummer = iceConcentrations(i);
     sicWinter  = iceConcentrations(j);
-    diffusivityType = "decaying"; % diffusivity type
+    diffusivityType = "sicDependentShiftedDecaying"; % diffusivity type
     bFluxMaximum = bSizes(1); % zero boundary buoyancy flux
 
     % run solver

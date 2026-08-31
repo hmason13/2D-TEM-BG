@@ -21,27 +21,29 @@ for i = 1:2
   
   % load data
   diffType = kTypes2(i);
-  isoCoords1 = load(projLoc+"data/isoCoordsData-"+diffType+"1.00.8.mat").isopycnalCoords;
+  isoCoords1 = load(projLoc+"data/isoCoordsData-"+diffType+"10.8.mat").isopycnalCoords;
   isoCoords2 = load(projLoc+"data/isoCoordsData-"+diffType+"0.60.6.mat").isopycnalCoords;
 
   % prep tile
   cax = nexttile;
   hold on;
 
-  % plot low sic contours
-  for n = 1:2:numIsopycnals
-    rVals = isoCoords1(n,:,1);
-    rValsKM = rVals ./ 1000;
-    zVals = isoCoords1(n,:,2);
-    lowsicLine = plot(rValsKM,zVals,Color="blue",LineWidth=2.0);
-  end
-
-  % plot high sic contours
+  % plot low sic contours (future conditions)
   for n = 1:2:numIsopycnals
     rVals = isoCoords2(n,:,1);
     rValsKM = rVals ./ 1000;
     zVals = isoCoords2(n,:,2);
-    highsicLine = plot(rValsKM,zVals,Color="black",LineWidth=2.0);
+    lowsicLine = plot(rValsKM,zVals,Color="black", ...
+      LineWidth=2.5, LineStyle="-.");
+  end
+
+  % plot high sic contours (current conditions)
+  for n = 1:2:numIsopycnals
+    rVals = isoCoords1(n,:,1);
+    rValsKM = rVals ./ 1000;
+    zVals = isoCoords1(n,:,2);
+    highsicLine = plot(rValsKM,zVals,Color="black", ...
+      LineWidth=2.5, LineStyle="-");
   end
 
   % format tiles
@@ -78,9 +80,12 @@ ylabel(demoSectionFig,"Depth (m)", ...
   "FontName","STIX Two Text");
 
 % legend
-legend([highsicLine,lowsicLine], {"Current conditions","Future conditions"}, ...
-  "Location","south")
+myLg = legend([highsicLine,lowsicLine], ...
+         {" Current SICs"," Future SICs"}, "Location","south");
+myLg.Box = "on";
+myLg.LineWidth = 0.1; % box outline thickness
+myLg.Position(4) = 1.5 * myLg.Position(4); % legend height
 
 % save fig
 saveTitle = "finalFigs/unifiedDensitySectionsAugust31.pdf";
-% exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");
+exportgraphics(demoSectionFig,projLoc+saveTitle,ContentType="image");

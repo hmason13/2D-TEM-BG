@@ -13,6 +13,10 @@ tileTitles = ["K_{decay}","K_{ice-aware}"];
 % sic values desired for heatmap
 indices = 61:5:101;
 
+% indices for red rectangles
+hlIndexJ = [9 1]; % row
+hlIndexI = [5 1]; % column
+
 % format parent figure
 set(0,"defaultAxesFontName","STIX Two Text")
 set(0,"defaultTextFontName","STIX Two Text")
@@ -55,15 +59,15 @@ for i = 1:2
   cax.XDir = "reverse";
   cax.YDir = "reverse";
 
-  % highlight the cell defining F2 section
-  hlIndexJ = 2; % row
-  hlIndexI = 3; % column
-  rectangle("Position", [hlIndexI-0.5, hlIndexJ-0.5, 1, 1], ...
-    "EdgeColor", "r", "lineWidth", 2);
+  % highlight the cells defining F2 section
+  rectangle("Position", [hlIndexI(1)-0.5, hlIndexJ(1)-0.5, 1, 1], ...
+    "EdgeColor", "black", "lineWidth", 2.5);
+   rectangle("Position", [hlIndexI(2)-0.5, hlIndexJ(2)-0.5, 1, 1], ...
+    "EdgeColor", "black", "lineWidth", 2.5, "LineStyle","-.");
 
   % colorbar limits
   cmin3 = 11; cmax3 = 60;
-  cmin4 = 16.5; cmax4 = 27.5;
+  cmin4 = 16.5; cmax4 = 28.5;
   clim([cmin4,cmax4]);
 
   % make nans white via transparency

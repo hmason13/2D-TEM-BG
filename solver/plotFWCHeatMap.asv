@@ -13,6 +13,10 @@ tileTitles = ["K_{decay}","K_{ice-aware}"];
 % sic values desired for heatmap
 indices = 61:5:101;
 
+% indices for red rectangles
+hlIndexJ = [2 4]; % row
+hlIndexI = [1 4]; % column
+
 % format parent figure
 set(0,"defaultAxesFontName","STIX Two Text")
 set(0,"defaultTextFontName","STIX Two Text")
@@ -51,10 +55,12 @@ for i = 1:2
   title(tileTitles(i));
   colormap(cax,"sky");
 
+  % flip axis
+  cax.XDir = "reverse";
+  cax.YDir = "reverse";
+
   % highlight the cell defining F2 section
-  hlightIndexI = 2;
-  hlightIndexJ = 3;
-  rectangle("Position", [hlIndexJ-0.5, i-0.5, 1, 1], ...
+  rectangle("Position", [hlIndexI(i)-0.5, hlIndexJ(i)-0.5, 1, 1], ...
     "EdgeColor", "r", "lineWidth", 2);
 
   % colorbar limits
@@ -99,5 +105,5 @@ ylabel(heatmapFigure,"Winter SIC", ...
   "FontName", "STIX Two Text");
 
 %% Save figure
-% saveTitle = "finalFigs/unifiedHeatmapsFWCAugust31.pdf";
+saveTitle = "finalFigs/unifiedHeatmapsFWCAugust31.pdf";
 exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
