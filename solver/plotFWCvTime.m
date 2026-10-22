@@ -73,3 +73,8 @@ projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
 saveTitle = "finalFigs/fwcVsTimeAugust6.pdf";
 exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
 
+% Save version with smaller peak diffusivity
+% projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
+% saveTitle = "finalFigs/fwcVsTimeOct22PeakDiff1900.pdf";
+% exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
+

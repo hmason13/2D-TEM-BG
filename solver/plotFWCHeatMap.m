@@ -109,3 +109,7 @@ ylabel(heatmapFigure,"Winter SIC", ...
 %% Save figure
 saveTitle = "finalFigs/unifiedHeatmapsFWCAugust31.pdf";
 exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
+
+% Save version with smaller peak diffusivity
+% saveTitle = "finalFigs/unifiedHeatmapsFWCOct22PeakDiff1900.pdf";
+% exportgraphics(heatmapFigure,projLoc+saveTitle,ContentType="image");
