@@ -40,16 +40,16 @@ hold on
 % Left axis
 yyaxis left
 ax = gca;
-plot(yrsSince2000,fwcByYearDecaying,"Color",[0.4 0 0.9], ...
+plot(yrsSince2000,fwcByYearDecaying,"Color",[0 0 0.7], ...
      "DisplayName"," Decaying diffusivity", ...
      "LineWidth",3,"LineStyle","--");
-plot(yrsSince2000,fwcByYearCiceAware,"Color",[0 0 1], ...
-     "DisplayName"," Sea ice aware diffusivity", ...
+plot(yrsSince2000,fwcByYearCiceAware,"Color",[0 0 0.7], ...
+     "DisplayName"," Ice aware diffusivity", ...
      "LineWidth",3,"LineStyle",":");
 plot(NaN,NaN,"LineStyle","None","Marker","None", ...
      "DisplayName"," "); % dummy plot for space in legend
-ylabel("Freshwater Volume (km^3)");
-ax.YColor = [0 0 1];
+ylabel("Freshwater content (km^3)");
+ax.YColor = [0 0 0.7];
 
 % Right axis
 yyaxis right
@@ -70,7 +70,7 @@ hold off
 
 % Save figure
 projLoc = "/Users/hassan/Documents/2D-TEM-BG/";
-saveTitle = "finalFigs/fwcVsTimeAugust6.pdf";
+saveTitle = "finalFigs/fwcVsTimeOct23.pdf";
 exportgraphics(figure(3),projLoc+saveTitle,ContentType="image")
 
 % Save version with smaller peak diffusivity
